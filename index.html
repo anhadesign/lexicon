@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Product Design Lexicon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap">
+<style>
+/* Layout: one plain three-column table (term | pronunciation | meaning) that reads like a table in a Claude conversation. A sticky bar holds search, the group filter and the column labels. Neutral greys only, two weights (400, 500), two text sizes inside the table (15 and 13). */
+:root{
+  --bg:#FAF9F5;
+  --field:#FFFFFF;
+  --text:#1F1E1D;
+  --text-2:#5C5B56;
+  --text-3:#73726C;
+  --line:#E6E4DD;
+  --line-2:#CFCDC5;
+  --hover:#EEECE5;
+  --font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --c1:23%;
+  --c2:27%;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#262624;--field:#30302E;--text:#ECEAE3;--text-2:#B5B3AA;--text-3:#9C9A92;--line:#3A3A37;--line-2:#55544F;--hover:#383836;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#262624;--field:#30302E;--text:#ECEAE3;--text-2:#B5B3AA;--text-3:#9C9A92;--line:#3A3A37;--line-2:#55544F;--hover:#383836;
+  color-scheme:dark;
+}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;font-weight:400;line-height:22px;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:960px;margin:0 auto;padding-left:max(20px, env(safe-area-inset-left,0px));padding-right:max(20px, env(safe-area-inset-right,0px))}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+
+/* Masthead */
+.top .wrap{padding-block:28px 14px}
+h1{margin:0;font-size:22px;font-weight:500;line-height:1.25;letter-spacing:-0.01em}
+.sub{margin:4px 0 0;max-width:70ch;font-size:14px;color:var(--text-2)}
+
+/* Sticky bar: controls, then the column labels */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line-2)}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding-top:10px}
+.search{position:relative;flex:1 1 220px;min-width:0}
+.search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--text-3);pointer-events:none}
+.search input,.sel select{box-sizing:border-box;height:36px;border:1px solid var(--line-2);border-radius:8px;background:var(--field);color:var(--text);font:inherit;font-size:14px}
+.search input{width:100%;padding:0 12px 0 34px}
+.search input::placeholder{color:var(--text-3)}
+.sel{position:relative;flex:0 1 auto;min-width:0}
+.sel select{max-width:100%;padding:0 32px 0 12px;appearance:none;-webkit-appearance:none;cursor:pointer}
+.sel::after{content:"";position:absolute;right:13px;top:50%;width:6px;height:6px;border-right:1.5px solid var(--text-3);border-bottom:1.5px solid var(--text-3);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.chk{flex:none;display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--text-2);white-space:nowrap;cursor:pointer}
+.chk input{width:15px;height:15px;margin:0;accent-color:var(--text);cursor:pointer}
+.cols{display:grid;grid-template-columns:var(--c1) var(--c2) 1fr;padding:12px 0 7px;font-size:13px;line-height:18px;color:var(--text-3)}
+
+/* The table */
+main.wrap{padding-block:0 48px}
+#tbl{width:100%;border-collapse:collapse;table-layout:fixed}
+col.c1{width:var(--c1)}
+col.c2{width:var(--c2)}
+.g th{padding:30px 0 8px;border-bottom:1px solid var(--line-2);text-align:left;font-weight:400}
+#tbl tbody:first-of-type .g th{padding-top:20px}
+.gh{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.gn{font-size:16px;font-weight:500}
+.gv{font-size:13px;color:var(--text-2)}
+.gc{margin-left:auto;font-size:13px;color:var(--text-3);font-variant-numeric:tabular-nums}
+.r td{padding:10px 16px 10px 0;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:break-word}
+.r td:last-child{padding-right:0}
+.t{font-weight:500}
+.f{display:block;font-size:13px;line-height:19px;color:var(--text-2)}
+.pr{display:flex;align-items:flex-start;gap:4px}
+.say{flex:none;display:grid;place-items:center;width:24px;height:24px;margin:-1px 0 -1px -4px;padding:0;border:0;border-radius:6px;background:transparent;color:var(--text-3);cursor:pointer}
+.say:hover{background:var(--hover);color:var(--text)}
+.ipa{min-width:0;color:var(--text-2);overflow-wrap:anywhere}
+.ipa .v{display:block}
+.ipa .w{display:inline-block;max-width:100%}
+.m{margin:0;text-wrap:pretty}
+.e{margin:2px 0 0;font-size:13px;line-height:19px;color:var(--text-2);text-wrap:pretty}
+.n{margin:6px 0 2px;padding-left:10px;border-left:2px solid var(--line-2);font-size:13px;line-height:19px;color:var(--text-2)}
+.empty{margin:0;padding:36px 0;color:var(--text-2)}
+.link{padding:0;border:0;background:none;color:var(--text);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.foot{margin:28px 0 0;max-width:75ch;font-size:13px;line-height:19px;color:var(--text-3)}
+
+/* Phone: each row stacks as term + pronunciation, then meaning */
+@media (max-width:600px){
+  .top .wrap{padding-block:20px 10px}
+  .cols{display:none}
+  .ctl{padding-bottom:10px}
+  .search input,.sel select{font-size:16px}
+  .search{flex-basis:100%}
+  .sel{flex:1 1 0}
+  .sel select{width:100%}
+  .gn{flex:1 1 auto}
+  .gv{order:3;flex-basis:100%}
+  #tbl,#tbl tbody,#tbl tr,#tbl th,#tbl td{display:block}
+  #tbl colgroup{display:none}
+  #tbl .r{display:flex;flex-wrap:wrap;align-items:flex-start;gap:0 12px;padding:10px 0;border-bottom:1px solid var(--line)}
+  #tbl .r td{padding:0;border:0}
+  #tbl .r .cp{flex:1 1 auto}
+  #tbl .r .cm{flex:1 1 100%;margin-top:2px}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Product Design Lexicon</h1>
+    <p class="sub"><span id="s-total">300</span> thuật ngữ product design và product development, kèm phiên âm IPA giọng Mỹ và giải thích tiếng Việt.</p>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="ctl">
+      <label class="search" for="q">
+        <span class="vh">Tìm thuật ngữ</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none"/><path d="m20 20-3.5-3.5" fill="none"/></svg>
+        <input id="q" type="search" placeholder="Tìm thuật ngữ hoặc nghĩa" autocomplete="off" spellcheck="false">
+      </label>
+      <label class="sel" for="grp">
+        <span class="vh">Nhóm</span>
+        <select id="grp"></select>
+      </label>
+      <label class="chk" for="notes"><input type="checkbox" id="notes">Chỉ từ dễ đọc sai</label>
+    </div>
+    <div class="cols" aria-hidden="true"><span>Thuật ngữ</span><span>Phiên âm</span><span>Nghĩa và giải thích</span></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <p class="vh" id="status" aria-live="polite"></p>
+  <table id="tbl"></table>
+  <p class="empty" id="empty" hidden></p>
+  <p class="foot">Phiên âm theo giọng Mỹ (General American). Chữ viết tắt đọc từng chữ cái, trừ những từ có ghi chú đọc liền. Nút loa dùng giọng đọc có sẵn trên thiết bị nên chất lượng tuỳ máy.</p>
+</main>
+
+<script>
+window.T=[
+["ps", "Product vision", "", "/ˈprɑːdʌkt ˈvɪʒən/", "Tầm nhìn sản phẩm", "Bức tranh sản phẩm muốn đạt được sau 3–5 năm, dùng làm kim chỉ nam khi phải chọn làm gì, bỏ gì.", "", ""],
+["ps", "Product strategy", "", "/ˈprɑːdʌkt ˈstrætədʒi/", "Chiến lược sản phẩm", "Chọn phục vụ ai, giải quyết vấn đề nào và thắng đối thủ bằng cách nào để đi từ hiện tại tới vision.", "", ""],
+["ps", "Roadmap", "", "/ˈroʊdmæp/", "Lộ trình sản phẩm theo thời gian", "Chia theo quý hoặc Now / Next / Later. Roadmap tốt xếp theo vấn đề và outcome, không chỉ là danh sách tính năng có deadline.", "", ""],
+["ps", "Backlog", "", "/ˈbæklɑːɡ/", "Danh sách việc chờ làm đã được sắp thứ tự ưu tiên", "Gồm tính năng, bug, cải tiến. PO hoặc PM chịu trách nhiệm giữ backlog gọn và đúng thứ tự.", "", ""],
+["ps", "PRD", "Product Requirements Document", "/ˌpiː ɑːr ˈdiː/", "Tài liệu yêu cầu sản phẩm", "Vấn đề, mục tiêu, success metric, scope, user story, edge case. PM own, trả lời câu hỏi what và why, không đi sâu vào how.", "", ""],
+["ps", "One-pager", "", "/ˌwʌn ˈpeɪdʒɚ/", "Bản tóm tắt một trang về vấn đề và giải pháp đề xuất", "Dùng để xin go/no-go trước khi viết PRD đầy đủ.", "", ""],
+["ps", "PR-FAQ", "Press Release + Frequently Asked Questions", "/ˌpiː ɑːr ˌɛf eɪ ˈkjuː/", "Cách làm working backwards của Amazon", "Viết thông cáo báo chí và FAQ như thể sản phẩm đã ra mắt, rồi mới quyết định có build hay không.", "", "P R F A Q"],
+["ps", "MVP", "Minimum Viable Product", "/ˌɛm viː ˈpiː/", "Sản phẩm khả dụng tối thiểu", "Phiên bản nhỏ nhất đủ để kiểm chứng giả thuyết với người dùng thật. Nhỏ nhưng vẫn phải dùng trọn được một luồng.", "", ""],
+["ps", "PMF", "Product–Market Fit", "/ˌpiː ɛm ˈɛf/", "Sản phẩm khớp với nhu cầu của một thị trường đủ lớn", "Dấu hiệu: đường retention đi ngang thay vì rơi về 0, khách tự giới thiệu, nhu cầu vượt khả năng phục vụ.", "", ""],
+["ps", "Value proposition", "", "/ˈvæljuː ˌprɑːpəˈzɪʃən/", "Tuyên bố giá trị", "Sản phẩm giải quyết việc gì, cho ai, và vì sao tốt hơn lựa chọn khách đang dùng.", "", ""],
+["ps", "North Star Metric", "", "/ˌnɔːrθ stɑːr ˈmɛtrɪk/", "Chỉ số Sao Bắc Đẩu", "Một chỉ số duy nhất phản ánh giá trị khách nhận được và dự báo tăng trưởng dài hạn, ví dụ số đơn hoàn tất mỗi tuần trên một cửa hàng.", "", ""],
+["ps", "OKR", "Objectives and Key Results", "/ˌoʊ keɪ ˈɑːr/", "Khung đặt mục tiêu", "Một Objective định tính, có sức truyền cảm hứng, đi kèm 2–5 Key Result đo được. Thường đặt theo quý.", "", ""],
+["ps", "KPI", "Key Performance Indicator", "/ˌkeɪ piː ˈaɪ/", "Chỉ số đo hiệu quả vận hành", "Theo dõi thường xuyên. KPI cho biết sức khoẻ hiện tại; OKR dùng để tạo ra thay đổi.", "", ""],
+["ps", "Outcome", "", "/ˈaʊtkʌm/", "Kết quả", "Thay đổi về hành vi người dùng hoặc giá trị kinh doanh sau khi ship, ví dụ thời gian checkout giảm 20%. Team product giỏi được đánh giá theo outcome.", "", ""],
+["ps", "Output", "", "/ˈaʊtpʊt/", "Đầu ra", "Số tính năng, số màn hình đã làm. Chỉ đếm output mà không đo outcome là dấu hiệu của feature factory.", "", ""],
+["ps", "Feature factory", "", "/ˈfiːtʃɚ ˈfæktɚi/", "‘Nhà máy tính năng’", "Team chỉ ship liên tục theo yêu cầu, không kiểm chứng vấn đề và không đo kết quả sau release.", "", ""],
+["ps", "Prioritization", "", "/praɪˌɔːrətəˈzeɪʃən/", "Ưu tiên hoá", "Quyết định làm gì trước, làm gì sau, không làm gì, dựa trên giá trị, chi phí, rủi ro và chiến lược.", "", ""],
+["ps", "RICE", "Reach · Impact · Confidence · Effort", "/raɪs/", "Công thức chấm điểm ưu tiên", "(Reach × Impact × Confidence) ÷ Effort. Giúp so sánh các ý tưởng trên cùng một thang.", "", "rice"],
+["ps", "MoSCoW", "Must · Should · Could · Won't have", "/ˈmɑːskaʊ/", "Phân loại yêu cầu theo 4 mức", "Bắt buộc, nên có, có thì tốt, lần này không làm. Hay dùng khi chốt scope cho một release.", "Đọc như tên thành phố Moscow; các chữ o thường chỉ thêm vào cho dễ đọc.", "Moscow"],
+["ps", "Kano model", "", "/ˈkɑːnoʊ ˈmɑːdəl/", "Mô hình Kano chia tính năng thành 3 nhóm", "Cơ bản (thiếu thì khách bực), hiệu suất (càng tốt càng hài lòng) và gây thích thú (delighter, có thì bất ngờ).", "", ""],
+["ps", "Impact–effort matrix", "", "/ˈɪmpækt ˈɛfɚt ˈmeɪtrɪks/", "Ma trận 2×2 xếp ý tưởng theo tác động và công sức", "Ô tác động cao, công sức thấp gọi là quick win.", "", ""],
+["ps", "Stakeholder", "", "/ˈsteɪkhoʊldɚ/", "Bên liên quan", "Người có quyền lợi hoặc ảnh hưởng tới sản phẩm, như ban lãnh đạo, sales, vận hành, khách hàng lớn, pháp chế.", "", ""],
+["ps", "Trade-off", "", "/ˈtreɪdɑːf/", "Sự đánh đổi", "Được cái này thì mất cái kia, ví dụ thêm bước xác nhận thì an toàn hơn nhưng checkout chậm hơn.", "", ""],
+["ps", "Scope creep", "", "/ˈskoʊp kriːp/", "Phạm vi phình dần", "Yêu cầu cứ được thêm vào giữa chừng mà không điều chỉnh thời gian hay nguồn lực.", "", ""],
+["ps", "Feature parity", "", "/ˈfiːtʃɚ ˈpærəti/", "Ngang bằng tính năng với đối thủ hoặc với phiên bản cũ", "Thường là điều kiện bắt buộc khi chuyển người dùng sang sản phẩm mới.", "", ""],
+["ps", "GTM", "Go-to-Market", "/ˌdʒiː tiː ˈɛm/", "Kế hoạch đưa sản phẩm ra thị trường", "Định vị, giá, kênh bán, truyền thông, đào tạo sales và support.", "", ""],
+["ps", "Moat", "", "/moʊt/", "‘Hào thành’", "Lợi thế cạnh tranh khó sao chép, như dữ liệu, hiệu ứng mạng lưới hoặc chi phí chuyển đổi cao.", "", ""],
+["ps", "Opportunity Solution Tree", "", "/ˌɑːpɚˈtuːnəti səˈluːʃən triː/", "Cây cơ hội – giải pháp (Teresa Torres)", "Nối outcome mong muốn → cơ hội (nhu cầu, pain point) → giải pháp → thử nghiệm để kiểm chứng.", "", ""],
+["ps", "Problem statement", "", "/ˈprɑːbləm ˈsteɪtmənt/", "Câu phát biểu vấn đề", "Ai gặp vấn đề gì, trong bối cảnh nào, hậu quả ra sao. Viết rõ phần này thì giải pháp mới đi đúng hướng.", "", ""],
+["ps", "Build–Measure–Learn", "", "/ˌbɪld ˈmɛʒɚ ˌlɝːn/", "Vòng lặp Lean Startup", "Build bản nhỏ, đo phản hồi thật, rút bài học rồi quyết định đi tiếp hay đổi hướng.", "", ""],
+["ps", "Pivot", "", "/ˈpɪvət/", "Đổi hướng chiến lược", "Đổi đối tượng, vấn đề hoặc mô hình kinh doanh khi dữ liệu cho thấy hướng cũ không hiệu quả.", "", ""],
+["dr", "Product discovery", "", "/ˈprɑːdʌkt dɪˈskʌvɚi/", "Giai đoạn tìm ra vấn đề đáng giải và giải pháp đáng build", "Kiểm chứng giá trị, khả năng dùng, khả thi kỹ thuật và khả thi kinh doanh trước khi đưa vào delivery.", "", ""],
+["dr", "Dual-track agile", "", "/ˌduːəl træk ˈædʒəl/", "Discovery và delivery chạy song song", "Một nhịp kiểm chứng ý tưởng, một nhịp build những gì đã được kiểm chứng.", "", ""],
+["dr", "User research", "", "/ˈjuːzɚ ˈriːsɝːtʃ/", "Nghiên cứu người dùng", "Thu thập dữ liệu về hành vi, nhu cầu, bối cảnh để ra quyết định thiết kế dựa trên bằng chứng.", "", ""],
+["dr", "Qualitative research", "", "/ˈkwɑːləteɪtɪv ˈriːsɝːtʃ/", "Nghiên cứu định tính", "Phỏng vấn, quan sát; trả lời câu hỏi ‘vì sao’ và ‘như thế nào’. Mẫu nhỏ nhưng sâu.", "", ""],
+["dr", "Quantitative research", "", "/ˈkwɑːntəteɪtɪv ˈriːsɝːtʃ/", "Nghiên cứu định lượng", "Số liệu, khảo sát, analytics; trả lời câu hỏi ‘bao nhiêu’, ‘thường xuyên đến đâu’. Mẫu lớn.", "", ""],
+["dr", "User interview", "", "/ˈjuːzɚ ˈɪntɚvjuː/", "Phỏng vấn người dùng một–một", "Hiểu hành vi, động cơ và pain point. Hỏi về việc họ đã làm, không hỏi họ muốn tính năng gì.", "", ""],
+["dr", "Contextual inquiry", "", "/kənˈtɛkstʃuəl ɪnˈkwaɪri/", "Quan sát và hỏi người dùng ngay tại nơi họ làm việc thật", "Ví dụ đứng cạnh quầy thu ngân giờ cao điểm.", "", ""],
+["dr", "Persona", "", "/pɚˈsoʊnə/", "Chân dung người dùng đại diện, dựng từ dữ liệu research", "Mục tiêu, hành vi, bối cảnh, pain point.", "Nhấn âm thứ hai /ˈsoʊ/, không nhấn âm đầu.", ""],
+["dr", "JTBD", "Jobs To Be Done", "/ˌdʒeɪ tiː biː ˈdiː/", "Khung tư duy", "Khách ‘thuê’ sản phẩm để hoàn thành một việc trong một bối cảnh cụ thể. Tập trung vào việc cần làm, không vào đặc điểm nhân khẩu học.", "", ""],
+["dr", "Pain point", "", "/ˈpeɪn pɔɪnt/", "Điểm đau", "Chỗ người dùng gặp khó khăn, mất thời gian, bực bội hoặc dễ mắc lỗi.", "", ""],
+["dr", "Insight", "", "/ˈɪnsaɪt/", "Phát hiện có giá trị từ research", "Giải thích vì sao người dùng hành xử như vậy và mở ra hướng thiết kế mới. Khác với dữ liệu thô.", "", ""],
+["dr", "Synthesis", "", "/ˈsɪnθəsɪs/", "Tổng hợp", "Gom ghi chú, quan sát từ research thành pattern và insight có thể hành động.", "", ""],
+["dr", "Affinity mapping", "", "/əˈfɪnəti ˈmæpɪŋ/", "Gom các ghi chú research thành nhóm theo chủ đề", "Mỗi ghi chú thường là một sticky note. Mục đích là tìm pattern.", "", ""],
+["dr", "Empathy map", "", "/ˈɛmpəθi mæp/", "Bản đồ thấu cảm", "Người dùng nói gì, nghĩ gì, làm gì, cảm thấy gì trong một tình huống.", "", ""],
+["dr", "User journey map", "", "/ˈjuːzɚ ˈdʒɝːni mæp/", "Bản đồ hành trình", "Các bước người dùng trải qua để đạt mục tiêu, kèm cảm xúc, pain point và cơ hội ở từng bước.", "", ""],
+["dr", "Service blueprint", "", "/ˈsɝːvɪs ˈbluːprɪnt/", "Bản thiết kế dịch vụ", "Hành trình của khách (frontstage) cộng với việc nhân viên và hệ thống làm phía sau (backstage). Rất hợp với dịch vụ tại cửa hàng như POS.", "", ""],
+["dr", "HMW", "How Might We", "/haʊ maɪt wiː/", "Câu hỏi ‘Làm thế nào chúng ta có thể…’", "Biến insight thành đề bài mở để brainstorm giải pháp.", "", "How might we"],
+["dr", "Hypothesis", "", "/haɪˈpɑːθəsɪs/", "Giả thuyết kiểm chứng được", "‘Chúng tôi tin rằng [thay đổi] sẽ giúp [ai] đạt [kết quả]; sẽ biết là đúng khi [chỉ số] thay đổi’.", "", ""],
+["dr", "Assumption mapping", "", "/əˈsʌmpʃən ˈmæpɪŋ/", "Liệt kê và xếp hạng các giả định", "Xếp theo mức độ quan trọng và mức độ đã có bằng chứng, để kiểm chứng giả định rủi ro nhất trước.", "", ""],
+["dr", "Triangulation", "", "/traɪˌæŋɡjəˈleɪʃən/", "Đối chiếu nhiều nguồn dữ liệu để kết luận chắc chắn hơn", "Ví dụ phỏng vấn, analytics, ticket support.", "", ""],
+["dr", "Usability testing", "", "/ˌjuːzəˈbɪləti ˈtɛstɪŋ/", "Kiểm thử khả dụng", "Cho người dùng thật làm nhiệm vụ trên prototype hoặc sản phẩm để tìm chỗ họ bị vướng.", "", ""],
+["dr", "Moderated / Unmoderated test", "", "/ˈmɑːdəreɪtɪd/ · /ʌnˈmɑːdəreɪtɪd/", "Test có người điều phối / test người dùng tự làm", "Có người điều phối ngồi cùng thì hỏi thêm được, sâu hơn. Người dùng tự làm qua công cụ online thì nhanh, nhiều người, nhưng nông hơn.", "", ""],
+["dr", "Think-aloud", "", "/ˌθɪŋk əˈlaʊd/", "Người dùng vừa làm vừa nói ra suy nghĩ", "Giúp hiểu mental model của họ.", "", ""],
+["dr", "Card sorting", "", "/ˈkɑːrd ˌsɔːrtɪŋ/", "Người dùng tự xếp các thẻ nội dung thành nhóm", "Giúp dựng information architecture theo cách họ hiểu.", "", ""],
+["dr", "Tree testing", "", "/ˈtriː ˌtɛstɪŋ/", "Kiểm tra cấu trúc menu dạng cây", "Không có giao diện. Xem người dùng có tìm được mục cần tìm không.", "", ""],
+["dr", "Survey", "", "/ˈsɝːveɪ/", "Khảo sát bằng bảng hỏi", "Thu dữ liệu định lượng trên số lượng lớn.", "Danh từ nhấn âm đầu /ˈsɝːveɪ/; động từ nhấn âm thứ hai /sɚˈveɪ/.", ""],
+["dr", "Screener", "", "/ˈskriːnɚ/", "Bảng hỏi sàng lọc", "Tuyển đúng người tham gia research.", "", ""],
+["dr", "Diary study", "", "/ˈdaɪɚi ˈstʌdi/", "Người tham gia ghi nhật ký trải nghiệm", "Kéo dài nhiều ngày hoặc nhiều tuần, hợp với hành vi lặp lại theo thời gian.", "", ""],
+["dr", "Guerrilla testing", "", "/ɡəˈrɪlə ˈtɛstɪŋ/", "Test nhanh, rẻ với người gặp ngẫu nhiên", "Gặp ở quán cà phê, cửa hàng… thay vì tuyển chọn bài bản.", "Nhấn âm thứ hai /ˈrɪ/, đọc giống ‘gorilla’.", ""],
+["dr", "Heuristic evaluation", "", "/hjʊˈrɪstɪk ɪˌvæljuˈeɪʃən/", "Chuyên gia tự đánh giá giao diện theo bộ nguyên tắc có sẵn", "Phổ biến nhất là 10 heuristic của Nielsen.", "Âm đầu là /hj/ như trong ‘huge’, nhấn âm thứ hai /ˈrɪ/.", ""],
+["dr", "Competitive analysis", "", "/kəmˈpɛtətɪv əˈnæləsɪs/", "Phân tích đối thủ", "So sánh tính năng, luồng, giá, điểm mạnh và điểm yếu để tìm khoảng trống.", "", ""],
+["dr", "Design thinking", "", "/dɪˈzaɪn ˈθɪŋkɪŋ/", "Quy trình giải quyết vấn đề lấy người dùng làm trung tâm", "Empathize → Define → Ideate → Prototype → Test.", "", ""],
+["dr", "Double Diamond", "", "/ˌdʌbəl ˈdaɪmənd/", "Mô hình hai hình thoi", "Discover và Define (tìm đúng vấn đề), Develop và Deliver (tìm đúng giải pháp). Mỗi hình thoi gồm mở rộng rồi thu hẹp.", "", ""],
+["ux", "UX", "User Experience", "/ˌjuː ˈɛks/", "Trải nghiệm người dùng", "Toàn bộ cảm nhận và hiệu quả khi người dùng tương tác với sản phẩm, không chỉ giao diện.", "", ""],
+["ux", "UI", "User Interface", "/ˌjuː ˈaɪ/", "Giao diện người dùng", "Phần nhìn thấy và chạm được, như màn hình, nút, chữ, màu.", "", ""],
+["ux", "IA", "Information Architecture", "/ˌaɪ ˈeɪ/", "Kiến trúc thông tin", "Cách tổ chức, gắn nhãn và phân cấp nội dung để người dùng tìm được thứ họ cần.", "", ""],
+["ux", "IxD", "Interaction Design", "/ˌaɪ ɛks ˈdiː/", "Thiết kế tương tác", "Định nghĩa cách hệ thống phản hồi hành động của người dùng (trạng thái, chuyển cảnh, phản hồi).", "", "I X D"],
+["ux", "User flow", "", "/ˈjuːzɚ floʊ/", "Sơ đồ các bước và nhánh quyết định", "Người dùng đi qua các bước này để hoàn thành một mục tiêu.", "", ""],
+["ux", "Task flow", "", "/ˈtæsk floʊ/", "Luồng thực hiện một nhiệm vụ cụ thể theo một đường thẳng", "Không có nhánh. Hẹp hơn user flow.", "", ""],
+["ux", "Happy path", "", "/ˈhæpi pæθ/", "Luồng chính suôn sẻ", "Không có lỗi hay ngoại lệ. Thiết kế chỉ có happy path là thiết kế chưa xong.", "", ""],
+["ux", "Edge case", "", "/ˈɛdʒ keɪs/", "Tình huống biên, hiếm nhưng có thật", "Mất mạng giữa lúc thanh toán, giỏ hàng 200 món, tên khách cực dài.", "", ""],
+["ux", "Wireframe", "", "/ˈwaɪɚfreɪm/", "Khung sườn màn hình", "Bố cục và thứ tự thông tin, chưa có màu hay chi tiết hình ảnh.", "", ""],
+["ux", "Lo-fi / Hi-fi", "Low fidelity / High fidelity", "/ˈloʊ faɪ/ · /ˈhaɪ faɪ/", "Độ trung thực thấp / cao", "Thấp là phác thảo, wireframe. Cao là gần giống sản phẩm thật. Chọn mức fidelity theo câu hỏi cần trả lời.", "", "low fi, high fi"],
+["ux", "Mockup", "", "/ˈmɑːkʌp/", "Bản thiết kế tĩnh, trung thực về hình ảnh", "Chưa tương tác được.", "", ""],
+["ux", "Prototype", "", "/ˈproʊtətaɪp/", "Bản mẫu bấm thử được", "Dùng để test luồng hoặc tương tác trước khi code.", "", ""],
+["ux", "Mental model", "", "/ˈmɛntəl ˈmɑːdəl/", "Mô hình trong đầu người dùng về cách hệ thống hoạt động", "Giao diện khớp mental model thì dễ dùng.", "", ""],
+["ux", "Affordance", "", "/əˈfɔːrdəns/", "Đặc tính gợi ý cách sử dụng", "Ví dụ nút trông bấm được, thanh trượt trông kéo được.", "", ""],
+["ux", "Signifier", "", "/ˈsɪɡnəfaɪɚ/", "Dấu hiệu cho người dùng biết thao tác ở đâu và như thế nào", "Icon, nhãn, gạch chân, con trỏ.", "", ""],
+["ux", "Cognitive load", "", "/ˈkɑːɡnətɪv loʊd/", "Tải nhận thức", "Lượng suy nghĩ và ghi nhớ cần có để dùng giao diện. Thu ngân giờ cao điểm cần cognitive load thấp nhất có thể.", "", ""],
+["ux", "Fitts's law", "", "/ˈfɪtsɪz lɑː/", "Thời gian chạm tới một mục tiêu phụ thuộc vào khoảng cách và kích thước của nó", "Nút hay dùng nên to và gần tay.", "Tên riêng của Paul Fitts nên có ’s sau Fitts: đọc /ˈfɪtsɪz/.", ""],
+["ux", "Hick's law", "", "/ˈhɪks lɑː/", "Càng nhiều lựa chọn, thời gian ra quyết định càng lâu", "Đây là lý do nên gom nhóm và ẩn bớt lựa chọn phụ.", "", ""],
+["ux", "Jakob's law", "", "/ˈdʒeɪkəbz lɑː/", "Người dùng mong sản phẩm của bạn hoạt động giống những thứ họ đã quen", "Họ dành phần lớn thời gian ở sản phẩm khác.", "", ""],
+["ux", "Progressive disclosure", "", "/prəˈɡrɛsɪv dɪˈskloʊʒɚ/", "Hiển thị dần", "Chỉ hiện thông tin và tuỳ chọn cần thiết, phần nâng cao mở ra khi cần.", "", ""],
+["ux", "Friction", "", "/ˈfrɪkʃən/", "Ma sát", "Bất cứ thứ gì làm người dùng chậm lại hoặc phải nghĩ thêm. Có friction xấu cần bỏ, và friction có chủ đích như bước xác nhận trước khi huỷ đơn.", "", ""],
+["ux", "Empty state", "", "/ˈɛmpti steɪt/", "Trạng thái chưa có dữ liệu", "Empty state tốt giải thích tình trạng và chỉ ra bước tiếp theo.", "", ""],
+["ux", "Error state", "", "/ˈɛrɚ steɪt/", "Trạng thái lỗi", "Báo rõ chuyện gì đã xảy ra và người dùng cần làm gì để xử lý.", "", ""],
+["ux", "Skeleton screen", "", "/ˈskɛlətən skriːn/", "Trạng thái đang tải hiện các khối xám đúng bố cục", "Giúp người dùng cảm thấy nhanh hơn so với spinner.", "", ""],
+["ux", "Onboarding", "", "/ˈɑːnbɔːrdɪŋ/", "Quá trình giúp người dùng mới hiểu và dùng được sản phẩm lần đầu", "Mục tiêu là đưa họ đến aha moment nhanh nhất.", "", ""],
+["ux", "Microinteraction", "", "/ˌmaɪkroʊˌɪntɚˈækʃən/", "Tương tác nhỏ cho một việc đơn lẻ", "Bật công tắc, thả tim, rung nhẹ khi quét mã thành công.", "", ""],
+["ux", "Microcopy", "", "/ˈmaɪkroʊˌkɑːpi/", "Chữ nhỏ trên giao diện", "Nhãn nút, placeholder, thông báo lỗi, tooltip.", "", ""],
+["ux", "UX writing", "", "/ˌjuː ɛks ˈraɪtɪŋ/", "Viết nội dung giao diện để dẫn người dùng hành động", "Rõ trạng thái, rõ việc cần làm, đúng giọng thương hiệu.", "", ""],
+["ux", "CTA", "Call To Action", "/ˌsiː tiː ˈeɪ/", "Lời kêu gọi hành động", "Thường là nút chính trên màn hình như ‘Thanh toán’, ‘Đăng ký’.", "", ""],
+["ux", "Dark pattern", "", "/ˈdɑːrk ˈpætɚn/", "Mẫu thiết kế lừa người dùng làm điều họ không định làm", "Huỷ đăng ký khó, tick sẵn ô mua thêm.", "", ""],
+["ux", "Usability", "", "/ˌjuːzəˈbɪləti/", "Tính khả dụng", "Mức độ dễ học, hiệu quả, ít lỗi và dễ chịu khi dùng sản phẩm.", "", ""],
+["ux", "Accessibility (a11y)", "", "/əkˌsɛsəˈbɪləti/", "Khả năng tiếp cận", "Sản phẩm dùng được cho cả người khiếm thị, khiếm thính, hạn chế vận động. ‘a11y’ là viết tắt: a + 11 chữ cái + y.", "‘a11y’ đọc là ‘A-eleven-Y’ hoặc đọc như ‘ally’.", "accessibility"],
+["ux", "WCAG", "Web Content Accessibility Guidelines", "/ˈwiːkæɡ/", "Bộ tiêu chuẩn accessibility quốc tế", "Gồm các mức A, AA, AAA. Đa số sản phẩm nhắm tới mức AA.", "Thường đọc liền thành một từ /ˈwiːkæɡ/, cũng có người đọc từng chữ.", "wee cag"],
+["ux", "Contrast ratio", "", "/ˈkɑːntræst ˈreɪʃioʊ/", "Tỉ lệ tương phản giữa chữ và nền", "WCAG AA yêu cầu tối thiểu 4.5:1 với chữ thường và 3:1 với chữ lớn.", "", ""],
+["ux", "Touch target", "", "/ˈtʌtʃ ˌtɑːrɡɪt/", "Vùng chạm của một phần tử", "Tối thiểu 44×44 pt (iOS) hoặc 48×48 dp (Android). Màn hình POS thao tác nhanh nên càng rộng càng tốt.", "", ""],
+["ui", "Visual hierarchy", "", "/ˈvɪʒuəl ˈhaɪɚɑːrki/", "Phân cấp thị giác", "Dùng kích thước, độ đậm, màu, vị trí để người xem biết nhìn gì trước, gì sau.", "‘Hierarchy’ có 4 âm tiết, nhấn âm đầu /ˈhaɪ/.", ""],
+["ui", "Typography", "", "/taɪˈpɑːɡrəfi/", "Nghệ thuật sắp chữ", "Chọn font, cỡ chữ, độ đậm, khoảng cách dòng và khoảng cách chữ.", "Nhấn âm thứ hai /ˈpɑː/.", ""],
+["ui", "Type scale", "", "/ˈtaɪp skeɪl/", "Thang cỡ chữ cố định", "Ví dụ 12 · 14 · 16 · 20 · 24 · 32, để chữ trong toàn sản phẩm nhất quán.", "", ""],
+["ui", "Leading", "", "/ˈlɛdɪŋ/", "Khoảng cách giữa các dòng chữ", "Tương đương line-height trong CSS.", "Đọc /ˈlɛdɪŋ/ theo ‘lead’ là chì, vì ngày xưa thợ in chèn thanh chì giữa các dòng; khác ‘leading’ /ˈliːdɪŋ/ nghĩa là dẫn đầu.", ""],
+["ui", "Kerning", "", "/ˈkɝːnɪŋ/", "Chỉnh khoảng cách giữa một cặp ký tự cụ thể", "Ví dụ ‘AV’, cho cân mắt.", "", ""],
+["ui", "Tracking", "", "/ˈtrækɪŋ/", "Giãn hoặc nén đều khoảng cách giữa mọi ký tự trong một đoạn chữ", "Tương đương letter-spacing trong CSS.", "", ""],
+["ui", "Grid system", "", "/ˈɡrɪd ˌsɪstəm/", "Hệ lưới cột dùng để căn bố cục", "Ví dụ lưới 12 cột cho web.", "", ""],
+["ui", "Gutter", "", "/ˈɡʌtɚ/", "Khoảng trống giữa các cột trong lưới", "", "", ""],
+["ui", "8-point grid", "", "/ˈeɪt pɔɪnt ɡrɪd/", "Quy ước mọi kích thước và khoảng cách là bội số của 8", "Dùng 4 khi cần nhỏ hơn. Giúp giao diện đều nhịp và dễ bàn giao cho dev.", "", "eight point grid"],
+["ui", "Whitespace", "", "/ˈwaɪtspeɪs/", "Khoảng trắng (negative space)", "Phần trống giữa các thành phần, giúp nhóm thông tin và tạo nhịp.", "", ""],
+["ui", "Gestalt principles", "", "/ɡəˈʃtɑːlt ˈprɪnsəpəlz/", "Các nguyên tắc tri giác", "Gần nhau, giống nhau, liên tục, khép kín, hình và nền. Giải thích vì sao mắt tự nhóm các phần tử lại với nhau.", "Gốc tiếng Đức, nhấn âm thứ hai /ˈʃtɑːlt/.", ""],
+["ui", "Responsive design", "", "/rɪˈspɑːnsɪv dɪˈzaɪn/", "Thiết kế tự co giãn theo kích thước màn hình", "Từ điện thoại tới tablet POS và desktop.", "", ""],
+["ui", "Breakpoint", "", "/ˈbreɪkpɔɪnt/", "Mốc chiều rộng màn hình mà tại đó bố cục thay đổi", "Ví dụ 768 px, 1024 px.", "", ""],
+["ui", "Color palette", "", "/ˈkʌlɚ ˈpælət/", "Bảng màu của sản phẩm", "Màu thương hiệu, màu trung tính và màu trạng thái (success, warning, error).", "", ""],
+["ui", "Iconography", "", "/ˌaɪkəˈnɑːɡrəfi/", "Hệ thống icon", "Cùng độ dày nét, cùng lưới, cùng ngôn ngữ hình ảnh.", "", ""],
+["ui", "Elevation", "", "/ˌɛləˈveɪʃən/", "Độ nổi", "Dùng bóng đổ hoặc lớp để thể hiện phần tử nằm trên phần tử khác (card, modal, menu).", "", ""],
+["ui", "Modal / Dialog", "", "/ˈmoʊdəl/ · /ˈdaɪəlɑːɡ/", "Hộp thoại nổi chặn màn hình phía sau", "Buộc người dùng xử lý xong mới quay lại.", "", ""],
+["ui", "Bottom sheet", "", "/ˈbɑːtəm ʃiːt/", "Tấm trượt lên từ cạnh dưới màn hình", "Hiển thị thêm lựa chọn mà không rời khỏi ngữ cảnh.", "", ""],
+["ui", "Toast / Snackbar", "", "/toʊst/ · /ˈsnækbɑːr/", "Thông báo ngắn hiện tạm rồi tự biến mất", "Ví dụ ‘Đã lưu đơn hàng’. Snackbar có thể kèm một hành động như ‘Hoàn tác’.", "", ""],
+["ui", "Tooltip", "", "/ˈtuːltɪp/", "Chú thích nhỏ hiện ra khi rê chuột hoặc nhấn giữ vào một phần tử", "", "", ""],
+["ui", "Placeholder", "", "/ˈpleɪshoʊldɚ/", "Chữ mờ gợi ý trong ô nhập", "Biến mất khi bắt đầu gõ. Không dùng placeholder thay cho label.", "", ""],
+["ui", "Dropdown", "", "/ˈdrɑːpdaʊn/", "Danh sách lựa chọn xổ xuống khi bấm vào", "", "", ""],
+["ui", "Pixel-perfect", "", "/ˌpɪksəl ˈpɝːfɪkt/", "Bản build khớp thiết kế tới từng pixel", "Hay được nhắc tới trong design QA.", "", ""],
+["ui", "Skeuomorphism", "", "/ˈskjuːəmɔːrfɪzəm/", "Phong cách mô phỏng vật thể thật", "Như da, gỗ, nút nổi bóng. Đối lập với flat design.", "Âm đầu /ˈskjuː/: cụm ‘eu’ đọc như ‘you’.", ""],
+["ds", "Design system", "", "/dɪˈzaɪn ˈsɪstəm/", "Hệ thống thiết kế", "Bộ token, component, pattern và guideline dùng chung, kèm quy trình quản trị, giúp nhiều team làm ra sản phẩm nhất quán.", "", ""],
+["ds", "Design token", "", "/dɪˈzaɪn ˈtoʊkən/", "Giá trị thiết kế được đặt tên và lưu dưới dạng dữ liệu", "Gồm màu, cỡ chữ, khoảng cách, bo góc, để design và code dùng chung một nguồn.", "", ""],
+["ds", "Primitive token", "", "/ˈprɪmətɪv ˈtoʊkən/", "Token gốc chứa giá trị thô", "Ví dụ blue-600 = #2B59C3. Không dùng trực tiếp trong component.", "", ""],
+["ds", "Semantic token", "", "/sɪˈmæntɪk ˈtoʊkən/", "Token theo vai trò, trỏ về primitive", "Ví dụ color-action-primary → blue-600. Muốn đổi thương hiệu chỉ cần đổi lớp này.", "", ""],
+["ds", "Component library", "", "/kəmˈpoʊnənt ˈlaɪbrɛri/", "Thư viện thành phần giao diện dùng lại được", "Gồm button, input, modal…, có cả trong Figma lẫn trong code.", "", ""],
+["ds", "Atomic design", "", "/əˈtɑːmɪk dɪˈzaɪn/", "Phương pháp của Brad Frost chia giao diện thành nhiều tầng", "Atoms → molecules → organisms → templates → pages.", "", ""],
+["ds", "Variant", "", "/ˈvɛriənt/", "Biến thể của một component theo thuộc tính như size, state, type", "Trong Figma, các variant được gom vào một component set.", "", ""],
+["ds", "Variable / Mode", "", "/ˈvɛriəbəl/ · /moʊd/", "Biến lưu token trong Figma / chế độ đổi cả bộ giá trị", "Figma Variables lưu token ngay trong file. Mode cho phép đổi cả bộ giá trị (light/dark, thương hiệu A/B, mật độ hiển thị).", "", ""],
+["ds", "Instance", "", "/ˈɪnstəns/", "Bản sao của main component", "Vẫn liên kết với bản gốc nên tự cập nhật khi bản gốc thay đổi.", "", ""],
+["ds", "Detach", "", "/dɪˈtætʃ/", "Cắt liên kết giữa instance và component gốc", "Tỉ lệ detach cao là dấu hiệu component chưa đáp ứng nhu cầu thật.", "", ""],
+["ds", "Auto Layout", "", "/ˈɔːtoʊ ˈleɪaʊt/", "Tính năng Figma giúp khung tự co giãn theo nội dung", "Với padding và gap, tương đương flexbox trong CSS.", "", ""],
+["ds", "Style guide", "", "/ˈstaɪl ɡaɪd/", "Tài liệu quy định phong cách", "Logo, màu, chữ, giọng văn. Phạm vi nhỏ hơn design system.", "", ""],
+["ds", "Pattern", "", "/ˈpætɚn/", "Giải pháp lặp lại cho một vấn đề phổ biến", "Ghép từ nhiều component, ví dụ pattern tìm kiếm, pattern xác nhận thanh toán.", "", ""],
+["ds", "Usage guidelines", "", "/ˈjuːsɪdʒ ˈɡaɪdlaɪnz/", "Hướng dẫn sử dụng", "Khi nào dùng, khi nào không, do và don't, nội dung chữ cho từng component.", "", ""],
+["ds", "Theming", "", "/ˈθiːmɪŋ/", "Đổi giao diện theo theme (light/dark, nhiều thương hiệu)", "Thay bộ semantic token, không phải sửa component.", "", ""],
+["ds", "SSOT", "Single Source of Truth", "/ˌɛs ɛs oʊ ˈtiː/", "Một nguồn sự thật duy nhất", "Mọi nơi lấy giá trị từ cùng một chỗ, tránh mỗi file một kiểu.", "", ""],
+["ds", "Governance", "", "/ˈɡʌvɚnəns/", "Quản trị design system", "Ai được thêm hoặc sửa component, quy trình đề xuất, review, đánh phiên bản và thông báo thay đổi.", "", ""],
+["ds", "Adoption", "", "/əˈdɑːpʃən/", "Mức độ các team thực sự dùng design system", "Thường đo bằng tỉ lệ component lấy từ thư viện trên tổng số.", "", ""],
+["ds", "Design debt", "", "/dɪˈzaɪn dɛt/", "Nợ thiết kế", "Những chỗ không nhất quán, làm tạm, tích tụ theo thời gian và tốn công dọn dẹp về sau.", "Chữ b trong ‘debt’ câm: đọc /dɛt/.", ""],
+["ds", "Changelog", "", "/ˈtʃeɪndʒlɑːɡ/", "Nhật ký thay đổi theo từng phiên bản của thư viện", "Các team biết cần cập nhật gì.", "", ""],
+["ag", "Agile", "", "/ˈædʒəl/", "Cách làm phần mềm theo vòng lặp ngắn", "Giao giá trị sớm, đón nhận thay đổi và cải tiến liên tục.", "Giọng Mỹ đọc /ˈædʒəl/, giọng Anh đọc /ˈædʒaɪl/.", ""],
+["ag", "Waterfall", "", "/ˈwɑːtɚfɑːl/", "Mô hình thác nước", "Làm tuần tự từng giai đoạn (yêu cầu → thiết kế → code → test), xong bước trước mới sang bước sau.", "", ""],
+["ag", "Scrum", "", "/skrʌm/", "Khung agile phổ biến nhất", "Làm theo sprint cố định, có vai trò PO, Scrum Master, dev team và các buổi họp chuẩn.", "", ""],
+["ag", "Kanban", "", "/ˈkɑːnbɑːn/", "Quản lý công việc theo dòng chảy trên bảng cột", "To do → Doing → Done. Giới hạn số việc làm dở, không chia sprint.", "Gốc tiếng Nhật, hai âm tiết đều dùng nguyên âm /ɑː/.", ""],
+["ag", "Sprint", "", "/sprɪnt/", "Chu kỳ làm việc cố định, thường 1–2 tuần", "Cuối sprint phải có phần việc hoàn chỉnh.", "", ""],
+["ag", "Sprint planning", "", "/sprɪnt ˈplænɪŋ/", "Buổi họp đầu sprint để chọn việc từ backlog và thống nhất mục tiêu sprint", "", "", ""],
+["ag", "Daily stand-up", "", "/ˈdeɪli ˈstændʌp/", "Họp đứng 15 phút mỗi ngày", "Hôm qua làm gì, hôm nay làm gì, đang vướng gì.", "", ""],
+["ag", "Sprint review", "", "/sprɪnt rɪˈvjuː/", "Buổi demo cuối sprint", "Cho stakeholder xem phần đã xong và nhận góp ý.", "", ""],
+["ag", "Retrospective", "", "/ˌrɛtrəˈspɛktɪv/", "Buổi nhìn lại (retro) cuối sprint", "Cái gì tốt, cái gì chưa, lần sau thay đổi gì.", "", ""],
+["ag", "Backlog refinement", "", "/ˈbæklɑːɡ rɪˈfaɪnmənt/", "Buổi làm rõ và ước lượng các item trong backlog trước khi đưa vào sprint", "Trước đây hay gọi là grooming.", "", ""],
+["ag", "Epic", "", "/ˈɛpɪk/", "Khối việc lớn, kéo dài nhiều sprint", "Được chia nhỏ thành nhiều user story.", "", ""],
+["ag", "User story", "", "/ˈjuːzɚ ˈstɔːri/", "Yêu cầu viết từ góc nhìn người dùng", "‘Là [vai trò], tôi muốn [hành động] để [lợi ích]’.", "", ""],
+["ag", "Acceptance criteria", "", "/əkˈsɛptəns kraɪˈtɪriə/", "Tiêu chí nghiệm thu (AC)", "Điều kiện cụ thể để coi một story là đạt, thường viết dạng Given / When / Then.", "‘Criteria’ là số nhiều; số ít là ‘criterion’.", ""],
+["ag", "DoD", "Definition of Done", "/ˌdiː oʊ ˈdiː/", "Định nghĩa thế nào là xong", "Đã code review, test, design QA, có tài liệu… Chưa đủ thì chưa được tính là done.", "", ""],
+["ag", "DoR", "Definition of Ready", "/ˌdiː oʊ ˈɑːr/", "Định nghĩa thế nào là sẵn sàng đưa vào sprint", "Có design, có AC, đã ước lượng, không còn câu hỏi mở.", "", ""],
+["ag", "Story point", "", "/ˈstɔːri pɔɪnt/", "Đơn vị ước lượng độ lớn tương đối của công việc", "Thường theo dãy Fibonacci 1, 2, 3, 5, 8. Không phải số giờ.", "", ""],
+["ag", "Velocity", "", "/vəˈlɑːsəti/", "Tổng story point team hoàn thành trung bình mỗi sprint", "Dùng để dự đoán khối lượng cho sprint sau.", "", ""],
+["ag", "WIP limit", "Work In Progress limit", "/wɪp ˈlɪmɪt/", "Giới hạn số việc đang làm dở cùng lúc", "Giúp hoàn thành nhanh hơn thay vì ôm nhiều việc dở dang.", "Đọc liền /wɪp/ hoặc đọc từng chữ W-I-P.", "wip limit"],
+["ag", "Timebox", "", "/ˈtaɪmbɑːks/", "Giới hạn cứng thời gian cho một việc hoặc cuộc họp", "Hết giờ thì dừng lại và quyết định bước tiếp.", "", ""],
+["ag", "Blocker", "", "/ˈblɑːkɚ/", "Vướng mắc khiến công việc không thể tiếp tục", "Cần người khác gỡ.", "", ""],
+["ag", "Dependency", "", "/dɪˈpɛndənsi/", "Phụ thuộc", "Việc này phải chờ việc khác hoặc team khác làm xong.", "", ""],
+["ag", "Handoff", "", "/ˈhændɑːf/", "Bàn giao thiết kế cho dev", "File, spec, trạng thái, edge case, token. Hiệu quả nhất khi dev được tham gia từ sớm chứ không chỉ nhận ở cuối.", "", ""],
+["ag", "Design QA", "", "/dɪˈzaɪn ˌkjuː ˈeɪ/", "Designer kiểm tra bản build so với thiết kế", "Kiểm tra layout, trạng thái, nội dung, tương tác trước khi release.", "", "design Q A"],
+["ag", "UAT", "User Acceptance Testing", "/ˌjuː eɪ ˈtiː/", "Kiểm thử chấp nhận", "Khách hàng hoặc người dùng nghiệp vụ test lần cuối trước khi đồng ý đưa lên production.", "", ""],
+["ag", "Release", "", "/rɪˈliːs/", "Phát hành một phiên bản tới người dùng", "", "", ""],
+["ag", "Iteration", "", "/ˌɪtəˈreɪʃən/", "Vòng lặp", "Làm, đo, học, cải tiến. Cũng dùng để gọi một phiên bản sửa đổi của thiết kế.", "", ""],
+["ag", "Design sprint", "", "/dɪˈzaɪn sprɪnt/", "Quy trình 5 ngày của Google Ventures", "Đi từ vấn đề tới prototype đã test với người dùng thật.", "", ""],
+["ag", "Sign-off", "", "/ˈsaɪnɑːf/", "Phê duyệt chính thức từ người có thẩm quyền", "Là điều kiện để chuyển sang bước tiếp theo.", "", ""],
+["ag", "Async", "Asynchronous", "/ˈeɪsɪŋk/", "Làm việc không đồng thời", "Trao đổi qua comment, tài liệu, video thay vì họp trực tiếp. Ngược lại là sync.", "", "ay sink"],
+["ag", "RACI", "Responsible · Accountable · Consulted · Informed", "/ˈreɪsi/", "Ma trận phân vai", "Ai làm, ai chịu trách nhiệm cuối cùng, ai được hỏi ý kiến, ai chỉ cần được thông báo.", "", "racy"],
+["ag", "Post-mortem", "", "/ˌpoʊstˈmɔːrtəm/", "Buổi rút kinh nghiệm sau sự cố hoặc sau dự án", "Tập trung vào nguyên nhân hệ thống, không đổ lỗi cá nhân.", "", ""],
+["ag", "SAFe", "Scaled Agile Framework", "/seɪf/", "Khung agile cho tổ chức lớn", "Nhiều team chạy chung nhịp qua Agile Release Train và PI planning.", "", "safe"],
+["mg", "Success metric", "", "/səkˈsɛs ˈmɛtrɪk/", "Chỉ số thành công", "Con số chứng minh tính năng đạt mục tiêu, cần chốt trước khi build.", "", ""],
+["mg", "Guardrail metric", "", "/ˈɡɑːrdreɪl ˈmɛtrɪk/", "Chỉ số rào chắn", "Không được xấu đi khi tối ưu chỉ số chính, ví dụ tăng tỉ lệ upsell nhưng thời gian checkout không được tăng.", "", ""],
+["mg", "Leading indicator", "", "/ˈliːdɪŋ ˈɪndɪkeɪtɚ/", "Chỉ số dẫn trước", "Thay đổi sớm và dự báo kết quả về sau, ví dụ tỉ lệ dùng tính năng mới trong tuần đầu.", "Ở đây ‘leading’ đọc /ˈliːdɪŋ/, khác ‘leading’ /ˈlɛdɪŋ/ trong typography.", ""],
+["mg", "Lagging indicator", "", "/ˈlæɡɪŋ ˈɪndɪkeɪtɚ/", "Chỉ số theo sau", "Phản ánh kết quả đã xảy ra, như doanh thu, churn. Chính xác nhưng phản hồi chậm.", "", ""],
+["mg", "Vanity metric", "", "/ˈvænəti ˈmɛtrɪk/", "Chỉ số đẹp nhưng không giúp ra quyết định", "Như tổng lượt tải hay tổng số tài khoản đã tạo.", "", ""],
+["mg", "Funnel", "", "/ˈfʌnəl/", "Phễu", "Chuỗi bước người dùng đi qua (xem → thêm vào giỏ → thanh toán) và tỉ lệ còn lại sau mỗi bước.", "", ""],
+["mg", "Conversion rate", "", "/kənˈvɝːʒən reɪt/", "Tỉ lệ chuyển đổi", "Phần trăm người dùng hoàn thành hành động mục tiêu trên tổng số người bắt đầu.", "", ""],
+["mg", "Drop-off", "", "/ˈdrɑːpɑːf/", "Điểm rơi rụng", "Bước trong funnel mà nhiều người dùng bỏ đi nhất.", "", ""],
+["mg", "Activation", "", "/ˌæktəˈveɪʃən/", "Kích hoạt", "Người dùng mới lần đầu nhận được giá trị cốt lõi, ví dụ cửa hàng tạo xong đơn đầu tiên.", "", ""],
+["mg", "Aha moment", "", "/ɑːˈhɑː ˈmoʊmənt/", "Khoảnh khắc người dùng ‘à, ra là thế’", "Nhận ra giá trị của sản phẩm. Onboarding tốt rút ngắn đường tới khoảnh khắc này.", "", ""],
+["mg", "Retention", "", "/rɪˈtɛnʃən/", "Giữ chân", "Tỉ lệ người dùng quay lại sau N ngày, tuần hoặc tháng. Là chỉ số quan trọng nhất để đánh giá PMF.", "", ""],
+["mg", "Churn", "", "/tʃɝːn/", "Rời bỏ", "Tỉ lệ khách ngừng dùng hoặc huỷ gói trong một kỳ. Ngược với retention.", "", ""],
+["mg", "Cohort analysis", "", "/ˈkoʊhɔːrt əˈnæləsɪs/", "Phân tích theo nhóm người dùng bắt đầu cùng thời điểm", "So sánh retention giữa các nhóm theo thời gian.", "", ""],
+["mg", "DAU / MAU", "Daily / Monthly Active Users", "/ˌdiː eɪ ˈjuː/ · /ˌɛm eɪ ˈjuː/", "Số người dùng hoạt động mỗi ngày / mỗi tháng", "Tỉ số DAU/MAU đo độ ‘dính’ (stickiness) của sản phẩm.", "", "D A U, M A U"],
+["mg", "Engagement", "", "/ɪnˈɡeɪdʒmənt/", "Mức độ tương tác", "Người dùng dùng thường xuyên và sâu đến đâu (tần suất, thời lượng, số tính năng dùng).", "", ""],
+["mg", "AARRR", "Acquisition · Activation · Retention · Referral · Revenue", "/ˌeɪ eɪ ɑːr ɑːr ˈɑːr/", "Pirate metrics", "5 tầng phễu tăng trưởng, từ thu hút người dùng tới tạo doanh thu.", "Hay được gọi là ‘pirate metrics’ /ˈpaɪrət ˈmɛtrɪks/ vì AARRR nghe như tiếng cướp biển ‘Arrr!’.", "A A R R R"],
+["mg", "HEART framework", "Happiness · Engagement · Adoption · Retention · Task success", "/hɑːrt ˈfreɪmwɝːk/", "Khung đo trải nghiệm của Google", "Mỗi chữ cái được nối theo chuỗi goal → signal → metric.", "", "heart framework"],
+["mg", "NPS", "Net Promoter Score", "/ˌɛn piː ˈɛs/", "Chỉ số sẵn lòng giới thiệu, thang 0–10", "Lấy % người chấm 9–10 trừ đi % người chấm 0–6.", "", ""],
+["mg", "CSAT", "Customer Satisfaction Score", "/ˈsiːsæt/", "Điểm hài lòng sau một tương tác cụ thể", "Thường dùng thang 1–5.", "Đọc ‘C-sat’ /ˈsiːsæt/, không đọc từng chữ.", "see sat"],
+["mg", "CES", "Customer Effort Score", "/ˌsiː iː ˈɛs/", "Điểm mức độ dễ dàng", "Khách phải bỏ bao nhiêu công sức để xong việc. Hợp để đo các luồng vận hành.", "", ""],
+["mg", "SUS", "System Usability Scale", "/ˌɛs juː ˈɛs/", "Bảng hỏi chuẩn 10 câu cho ra điểm khả dụng 0–100", "Trên khoảng 68 là trên trung bình.", "", ""],
+["mg", "Task success rate", "", "/tæsk səkˈsɛs reɪt/", "Tỉ lệ người dùng hoàn thành nhiệm vụ", "Trong usability test hoặc trên sản phẩm thật.", "", ""],
+["mg", "Time on task", "", "/ˈtaɪm ɑːn ˌtæsk/", "Thời gian hoàn thành một nhiệm vụ", "Với POS, thời gian checkout mỗi đơn là chỉ số then chốt.", "", ""],
+["mg", "A/B testing", "", "/ˌeɪ ˈbiː ˌtɛstɪŋ/", "So hai phiên bản trên các nhóm người dùng ngẫu nhiên", "Mỗi nhóm thấy một phiên bản, rồi so chỉ số để biết phiên bản nào tốt hơn.", "", "A B testing"],
+["mg", "Statistical significance", "", "/stəˈtɪstɪkəl sɪɡˈnɪfɪkəns/", "Ý nghĩa thống kê", "Mức độ chắc chắn rằng khác biệt giữa hai phiên bản không phải do ngẫu nhiên (thường lấy p < 0.05).", "", ""],
+["mg", "CTR", "Click-Through Rate", "/ˌsiː tiː ˈɑːr/", "Tỉ lệ nhấp", "Số lượt bấm chia cho số lượt hiển thị.", "", ""],
+["mg", "Bounce rate", "", "/ˈbaʊns reɪt/", "Tỉ lệ thoát", "Phần trăm phiên truy cập rời đi ngay sau khi xem một trang.", "", ""],
+["mg", "LTV / CLV", "(Customer) Lifetime Value", "/ˌɛl tiː ˈviː/", "Giá trị vòng đời", "Tổng doanh thu một khách mang lại trong suốt thời gian dùng sản phẩm.", "", "L T V, C L V"],
+["mg", "CAC", "Customer Acquisition Cost", "/kæk/", "Chi phí để có một khách hàng mới", "Mô hình khoẻ khi LTV lớn hơn CAC nhiều lần (thường từ 3 lần trở lên).", "Thường đọc liền /kæk/.", "cack"],
+["mg", "PLG", "Product-Led Growth", "/ˌpiː ɛl ˈdʒiː/", "Tăng trưởng dựa vào chính sản phẩm", "Gồm dùng thử, freemium, tự lan truyền, thay vì phụ thuộc vào đội sales.", "", ""],
+["mg", "Event tracking", "", "/ɪˈvɛnt ˈtrækɪŋ/", "Gắn sự kiện vào các hành động trong app", "Như bấm, xem, hoàn tất, để đo lường. Designer nên định nghĩa event ngay khi thiết kế.", "", ""],
+["mg", "Benchmark", "", "/ˈbɛntʃmɑːrk/", "Mốc so sánh", "Số liệu chuẩn của ngành, của đối thủ hoặc của phiên bản trước để đánh giá kết quả.", "", ""],
+["en", "Frontend / Backend", "", "/ˈfrʌntɛnd/ · /ˈbækɛnd/", "Phần chạy trên thiết bị người dùng / phần chạy trên server", "Frontend là giao diện. Backend lo dữ liệu, logic, nghiệp vụ.", "", "frontend, backend"],
+["en", "API", "Application Programming Interface", "/ˌeɪ piː ˈaɪ/", "Giao diện để các phần mềm trao đổi dữ liệu với nhau", "Ví dụ app POS gọi API để lấy giá sản phẩm.", "", ""],
+["en", "SDK", "Software Development Kit", "/ˌɛs diː ˈkeɪ/", "Bộ công cụ giúp dev tích hợp một dịch vụ vào app", "Ví dụ SDK của cổng thanh toán.", "", ""],
+["en", "Integration", "", "/ˌɪntəˈɡreɪʃən/", "Kết nối với hệ thống khác", "Máy quẹt thẻ, máy in hoá đơn, ERP, sàn thương mại điện tử.", "", ""],
+["en", "Tech debt", "", "/ˈtɛk dɛt/", "Nợ kỹ thuật", "Những cách làm tạm cho nhanh, về sau làm chậm việc phát triển và phải trả bằng thời gian refactor.", "Chữ b trong ‘debt’ câm: đọc /dɛt/.", ""],
+["en", "Refactor", "", "/riːˈfæktɚ/", "Viết lại cấu trúc code cho sạch hơn", "Không thay đổi hành vi bên ngoài.", "", ""],
+["en", "Environment", "", "/ɪnˈvaɪrənmənt/", "Môi trường chạy", "Dev → staging → production. Mỗi môi trường có dữ liệu và mục đích riêng.", "", ""],
+["en", "Staging", "", "/ˈsteɪdʒɪŋ/", "Môi trường thử nghiệm giống production nhất", "Dùng để test và design QA trước khi release.", "", ""],
+["en", "Production (prod)", "", "/prəˈdʌkʃən/ · /prɑːd/", "Môi trường thật mà khách hàng đang dùng", "", "", ""],
+["en", "Deploy", "", "/dɪˈplɔɪ/", "Triển khai", "Đưa code mới lên một môi trường.", "", ""],
+["en", "Hotfix", "", "/ˈhɑːtfɪks/", "Bản sửa lỗi khẩn cấp đưa thẳng lên production", "Không đợi chu kỳ release thông thường.", "", ""],
+["en", "Regression", "", "/rɪˈɡrɛʃən/", "Lỗi hồi quy", "Tính năng cũ đang chạy tốt bị hỏng sau khi thêm code mới. Regression test là kiểm tra lại các luồng cũ.", "", ""],
+["en", "Feature flag", "", "/ˈfiːtʃɚ flæɡ/", "Công tắc bật/tắt tính năng mà không cần deploy lại", "Dùng để release dần hoặc chạy A/B test.", "", ""],
+["en", "CI/CD", "Continuous Integration / Continuous Delivery", "/ˌsiː aɪ ˌsiː ˈdiː/", "Quy trình tự động build, test và đưa code lên môi trường", "Mỗi khi có thay đổi.", "", "C I C D"],
+["en", "Pull request (PR)", "", "/ˈpʊl rɪˌkwɛst/", "Yêu cầu gộp code vào nhánh chính", "Kèm theo code review.", "Trong engineering, ‘PR’ là pull request; trong marketing, ‘PR’ là quan hệ công chúng (public relations).", ""],
+["en", "QA", "Quality Assurance", "/ˌkjuː ˈeɪ/", "Đảm bảo chất lượng", "Viết test case, kiểm thử, báo lỗi. Cũng dùng để gọi người làm vai trò này.", "", ""],
+["en", "Latency", "", "/ˈleɪtənsi/", "Độ trễ", "Thời gian từ lúc gửi yêu cầu tới lúc nhận phản hồi.", "", ""],
+["en", "Cache", "", "/kæʃ/", "Bộ nhớ đệm", "Lưu dữ liệu tạm để lần sau truy cập nhanh hơn.", "Đọc giống ‘cash’ /kæʃ/; chữ e cuối câm.", ""],
+["en", "Offline-first", "", "/ˌɑːflaɪn ˈfɝːst/", "Thiết kế để app vẫn chạy khi mất mạng rồi đồng bộ lại sau", "Rất quan trọng với POS tại cửa hàng.", "", ""],
+["en", "Sync", "Synchronization", "/sɪŋk/", "Đồng bộ dữ liệu giữa thiết bị và server hoặc giữa các thiết bị", "Trạng thái sync cần hiển thị rõ cho người dùng.", "", "sink"],
+["en", "Native / Web / Hybrid app", "", "/ˈneɪtɪv/ · /wɛb/ · /ˈhaɪbrɪd/", "App viết riêng cho từng hệ điều hành / chạy trên trình duyệt / chung một codebase", "Tương ứng native, web và hybrid (React Native, Flutter).", "", "native, web, hybrid app"],
+["en", "PWA", "Progressive Web App", "/ˌpiː ˌdʌbəljuː ˈeɪ/", "Web app cài được lên màn hình chính, chạy offline một phần", "Trải nghiệm gần giống app native.", "", ""],
+["en", "PoC", "Proof of Concept", "/ˌpiː oʊ ˈsiː/", "Bản thử chứng minh một ý tưởng khả thi về kỹ thuật", "Khác MVP: PoC kiểm chứng ‘làm được không’, MVP kiểm chứng ‘có người cần không’.", "", "P O C"],
+["en", "Spike", "", "/spaɪk/", "Task nghiên cứu kỹ thuật có timebox", "Giảm rủi ro trước khi ước lượng hoặc build.", "", ""],
+["en", "i18n / l10n", "Internationalization / Localization", "/ˌɪntɚˌnæʃənələˈzeɪʃən/ · /ˌloʊkələˈzeɪʃən/", "Chuẩn bị hỗ trợ nhiều ngôn ngữ (i18n) / dịch và điều chỉnh cho từng thị trường (l10n)", "Ví dụ tiếng Việt, đơn vị VND.", "Đọc ‘I-eighteen-N’ và ‘L-ten-N’: con số ở giữa là số chữ cái bị lược bớt.", "I eighteen N, L ten N"],
+["en", "Git", "", "/ɡɪt/", "Hệ thống quản lý phiên bản code", "GitHub và GitLab là các nền tảng lưu trữ dựa trên Git.", "Âm g cứng /ɡ/ như trong ‘get’, không đọc /dʒ/.", ""],
+["bz", "B2B / B2C", "Business-to-Business / Business-to-Consumer", "/ˌbiː tə ˈbiː/ · /ˌbiː tə ˈsiː/", "Bán cho doanh nghiệp hoặc bán cho người tiêu dùng cá nhân", "POS là sản phẩm B2B, nhưng màn hình hiển thị cho khách lại là trải nghiệm B2C.", "", "B to B, B to C"],
+["bz", "SaaS", "Software as a Service", "/sæs/", "Phần mềm thuê bao dùng qua internet", "Trả phí theo tháng hoặc năm, không phải cài đặt và mua đứt.", "Đọc liền thành một từ /sæs/, giống ‘sass’.", "sass"],
+["bz", "Subscription", "", "/səbˈskrɪpʃən/", "Mô hình thuê bao", "Trả phí định kỳ.", "", ""],
+["bz", "Freemium", "", "/ˈfriːmiəm/", "Bản cơ bản miễn phí", "Trả tiền để mở các tính năng nâng cao.", "", ""],
+["bz", "White-label", "", "/ˌwaɪt ˈleɪbəl/", "Sản phẩm dựng sẵn để khách gắn thương hiệu riêng", "Gắn logo, màu của khách. Design system cần theming tốt mới làm được điều này.", "", ""],
+["bz", "In-house vs Outsourcing", "", "/ˈɪnhaʊs/ · /ˈaʊtsɔːrsɪŋ/", "Tự làm sản phẩm của mình / làm thuê theo dự án cho khách hàng", "Công ty product làm in-house. Công ty service làm outsource.", "", "in-house versus outsourcing"],
+["bz", "Omnichannel", "", "/ˈɑːmnɪˌtʃænəl/", "Đa kênh liền mạch", "Cửa hàng, web, app, sàn TMĐT dùng chung tồn kho, khách hàng và khuyến mãi. Khác multichannel, nơi các kênh chạy rời nhau.", "", ""],
+["bz", "GMV", "Gross Merchandise Value", "/ˌdʒiː ɛm ˈviː/", "Tổng giá trị hàng hoá giao dịch qua nền tảng trong một kỳ", "Chưa trừ huỷ, hoàn và chiết khấu.", "", ""],
+["bz", "AOV", "Average Order Value", "/ˌeɪ oʊ ˈviː/", "Giá trị đơn hàng trung bình = doanh thu ÷ số đơn", "Upsell và combo giúp tăng AOV.", "", ""],
+["bz", "SKU", "Stock Keeping Unit", "/skjuː/", "Mã định danh từng biến thể hàng hoá trong kho", "Áo đỏ size M và áo đỏ size L là hai SKU khác nhau.", "Thường đọc liền /skjuː/, giống ‘skew’; cũng có người đọc từng chữ.", "skew"],
+["bz", "Inventory", "", "/ˈɪnvəntɔːri/", "Tồn kho", "Số lượng hàng hiện có ở từng kho hoặc từng cửa hàng.", "Nhấn âm đầu /ˈɪn/, không nhấn âm thứ hai.", ""],
+["bz", "Merchant", "", "/ˈmɝːtʃənt/", "Người bán hoặc doanh nghiệp bán hàng", "Là khách hàng của nền tảng POS hay cổng thanh toán.", "", ""],
+["bz", "POS", "Point of Sale", "/ˌpiː oʊ ˈɛs/", "Điểm bán hàng", "Phần mềm và thiết bị để tính tiền, thanh toán, in hoá đơn tại quầy.", "Đọc từng chữ P-O-S, không đọc liền thành một từ.", "P O S"],
+["bz", "Checkout", "", "/ˈtʃɛkaʊt/", "Luồng thanh toán", "Từ giỏ hàng tới khi đơn hoàn tất.", "", ""],
+["bz", "Cart abandonment", "", "/ˈkɑːrt əˈbændənmənt/", "Bỏ giỏ hàng", "Khách thêm hàng vào giỏ nhưng không thanh toán.", "", ""],
+["bz", "Tender type", "", "/ˈtɛndɚ taɪp/", "Hình thức thanh toán tại quầy", "Tiền mặt, thẻ, QR, ví điện tử, voucher.", "", ""],
+["bz", "Split payment", "", "/ˌsplɪt ˈpeɪmənt/", "Chia một đơn ra thanh toán bằng nhiều hình thức hoặc nhiều người", "Ví dụ một phần tiền mặt, một phần thẻ.", "", ""],
+["bz", "Void", "", "/vɔɪd/", "Huỷ giao dịch trước khi chốt ca hoặc quyết toán", "Khác refund là hoàn tiền sau khi giao dịch đã hoàn tất.", "", ""],
+["bz", "Refund / Return", "", "/ˈriːfʌnd/ · /rɪˈtɝːn/", "Hoàn tiền cho khách / nhận lại hàng khách trả", "Hai việc hay đi cùng nhau nhưng là hai nghiệp vụ khác nhau.", "", ""],
+["bz", "Payment gateway", "", "/ˈpeɪmənt ˈɡeɪtweɪ/", "Cổng thanh toán", "Dịch vụ trung gian xử lý giao dịch thẻ và ví giữa merchant và ngân hàng.", "", ""],
+["bz", "Upsell / Cross-sell", "", "/ˈʌpsɛl/ · /ˈkrɑːs sɛl/", "Bán bản cao hơn / bán thêm món liên quan", "Ví dụ size lớn hơn, gói cao cấp hơn / mua cà phê thì gợi ý thêm bánh.", "", "upsell, cross-sell"],
+["bz", "Loyalty program", "", "/ˈlɔɪəlti ˈproʊɡræm/", "Chương trình khách hàng thân thiết", "Tích điểm, hạng thành viên, ưu đãi riêng.", "", ""],
+["bz", "Voucher", "", "/ˈvaʊtʃɚ/", "Phiếu hoặc mã giảm giá", "Dùng khi thanh toán.", "", ""],
+["bz", "Z-report / End-of-day", "", "/ˈziː rɪˌpɔːrt/", "Báo cáo chốt ca hoặc cuối ngày trên POS", "Doanh thu, tiền mặt trong két, các hình thức thanh toán, đơn huỷ.", "Giọng Mỹ đọc chữ Z là /ziː/, giọng Anh đọc /zɛd/.", "Z report"],
+["bz", "BOPIS", "Buy Online, Pick up In Store", "/ˈboʊpɪs/", "Mua online, nhận tại cửa hàng", "Luồng omnichannel tiêu biểu, nối web/app với POS.", "", "bo pis"],
+["bz", "Fulfillment", "", "/fʊlˈfɪlmənt/", "Toàn bộ khâu xử lý sau khi có đơn", "Lấy hàng, đóng gói, giao hàng.", "", ""],
+["bz", "ERP", "Enterprise Resource Planning", "/ˌiː ɑːr ˈpiː/", "Hệ thống quản trị nguồn lực doanh nghiệp", "Kế toán, kho, mua hàng, nhân sự. POS thường phải tích hợp với ERP.", "", ""],
+["bz", "CRM", "Customer Relationship Management", "/ˌsiː ɑːr ˈɛm/", "Hệ thống quản lý dữ liệu và quan hệ khách hàng", "Lịch sử mua, liên hệ, chăm sóc.", "", ""],
+["bz", "OMS", "Order Management System", "/ˌoʊ ɛm ˈɛs/", "Hệ thống quản lý tập trung đơn hàng từ mọi kênh bán", "", "", ""],
+["bz", "ROI", "Return on Investment", "/ˌɑːr oʊ ˈaɪ/", "Tỉ suất hoàn vốn", "Lợi nhuận thu được so với chi phí bỏ ra.", "", ""],
+["bz", "TAM / SAM / SOM", "Total / Serviceable Available / Serviceable Obtainable Market", "/tæm/ · /sæm/ · /sɑːm/", "Ba lớp quy mô thị trường", "Toàn bộ thị trường, phần mình phục vụ được, phần thực tế có thể chiếm được.", "", "tam, sam, som"],
+["bz", "Unit economics", "", "/ˈjuːnɪt ˌɛkəˈnɑːmɪks/", "Doanh thu và chi phí tính trên một đơn vị", "Một đơn vị là một khách hoặc một đơn, để biết mô hình có lãi khi mở rộng hay không.", "", ""],
+["tm", "PM", "Product Manager", "/ˌpiː ˈɛm/", "Người chịu trách nhiệm để sản phẩm làm đúng việc", "Chọn vấn đề, đặt mục tiêu, ưu tiên, căn chỉnh stakeholder.", "‘PM’ cũng có thể là Project Manager (quản lý tiến độ, nguồn lực), nên đọc kỹ JD để biết là vai trò nào.", ""],
+["tm", "PO", "Product Owner", "/ˌpiː ˈoʊ/", "Vai trò trong Scrum", "Sở hữu backlog của một team, viết story, nghiệm thu. Ở nhiều công ty, PO thiên về thực thi còn PM thiên về chiến lược.", "", ""],
+["tm", "Project Manager", "", "/ˈprɑːdʒɛkt ˈmænədʒɚ/", "Quản lý dự án", "Phạm vi, tiến độ, nguồn lực, rủi ro. Lo làm đúng hạn; khác Product Manager là người lo làm đúng sản phẩm.", "", ""],
+["tm", "BA", "Business Analyst", "/ˌbiː ˈeɪ/", "Chuyên viên phân tích nghiệp vụ", "Lấy yêu cầu, viết BRD/SRS, làm cầu nối giữa khách hàng và dev. Phổ biến ở công ty outsource.", "", ""],
+["tm", "Product designer", "", "/ˈprɑːdʌkt dɪˈzaɪnɚ/", "Designer chịu trách nhiệm cả bài toán sản phẩm", "Research, UX, UI, phối hợp đo kết quả, không chỉ vẽ màn hình.", "", ""],
+["tm", "UX researcher", "", "/ˌjuː ɛks rɪˈsɝːtʃɚ/", "Người chuyên lên kế hoạch và thực hiện nghiên cứu người dùng", "Tổng hợp insight cho team.", "", ""],
+["tm", "Tech lead", "", "/ˈtɛk liːd/", "Dev chính của team", "Quyết định hướng kỹ thuật, review code, ước lượng độ phức tạp.", "", ""],
+["tm", "EM", "Engineering Manager", "/ˌiː ˈɛm/", "Quản lý đội dev về mặt con người", "Tuyển dụng, phát triển, hiệu suất, quy trình.", "", ""],
+["tm", "Scrum Master", "", "/ˈskrʌm ˌmæstɚ/", "Người giúp team áp dụng Scrum đúng cách", "Điều phối các buổi họp, gỡ vướng mắc. Không phải sếp của team.", "", ""],
+["tm", "Product trio", "", "/ˈprɑːdʌkt ˈtriːoʊ/", "Bộ ba PM + Product designer + Tech lead", "Cùng làm discovery và cùng ra quyết định sản phẩm.", "", ""],
+["tm", "Cross-functional team", "", "/ˌkrɑːs ˈfʌŋkʃənəl tiːm/", "Team gồm nhiều chuyên môn", "Gồm PM, design, dev, QA, cùng chịu trách nhiệm một mục tiêu.", "", ""],
+["tm", "Squad", "", "/skwɑːd/", "Team cross-functional nhỏ (6–12 người), tự chủ", "Sở hữu lâu dài một mảng sản phẩm (theo mô hình Spotify).", "", ""],
+["tm", "Tribe", "", "/traɪb/", "Nhóm các squad cùng một domain lớn", "Thường không quá 100–150 người, có tribe lead.", "", ""],
+["tm", "Chapter", "", "/ˈtʃæptɚ/", "Những người cùng chuyên môn trong một tribe", "Ví dụ các designer. Chapter lead thường là line manager, lo chuyên môn và phát triển nghề nghiệp.", "", ""],
+["tm", "Guild", "", "/ɡɪld/", "Cộng đồng tự nguyện xuyên tribe theo một chủ đề chung", "Như guild accessibility hay guild design system.", "Chữ u câm: đọc /ɡɪld/.", ""],
+["tm", "Embedded designer", "", "/ɪmˈbɛdɪd dɪˈzaɪnɚ/", "Designer ngồi hẳn trong một squad và làm việc hằng ngày với squad đó", "Ngược với mô hình centralized design team nhận việc từ nhiều team.", "", ""],
+["tm", "Platform team", "", "/ˈplætfɔːrm tiːm/", "Team xây nền tảng dùng chung cho các team khác", "Như design system, thanh toán, hạ tầng, thay vì làm tính năng cho người dùng cuối.", "", ""],
+["tm", "DesignOps", "Design Operations", "/dɪˈzaɪn ɑːps/", "Vận hành thiết kế", "Công cụ, quy trình, tuyển dụng, quản lý file và thư viện, giúp đội design làm việc hiệu quả khi mở rộng.", "", "design ops"],
+["tm", "Design critique", "", "/dɪˈzaɪn krɪˈtiːk/", "Buổi góp ý thiết kế (crit) có cấu trúc", "Nhắc lại mục tiêu, góp ý dựa trên mục tiêu và người dùng, không dựa trên sở thích cá nhân.", "Nhấn âm thứ hai /krɪˈtiːk/; khác ‘critic’ /ˈkrɪtɪk/ là nhà phê bình.", ""],
+["tm", "IC", "Individual Contributor", "/ˌaɪ ˈsiː/", "Người làm chuyên môn trực tiếp, không quản lý người", "Lộ trình IC đi lên Senior → Staff → Principal, song song với lộ trình quản lý.", "", ""],
+["tm", "Staff / Principal designer", "", "/stæf/ · /ˈprɪnsəpəl/", "Các cấp IC trên Senior", "Ảnh hưởng vượt ra ngoài một team, định hướng chất lượng và cách làm cho nhiều team hoặc cả tổ chức.", "", "staff, principal designer"],
+["tm", "Line manager", "", "/ˈlaɪn ˌmænədʒɚ/", "Quản lý trực tiếp về nhân sự", "Đánh giá, lương, phát triển nghề nghiệp. Có thể khác người giao việc hằng ngày.", "", ""],
+["tm", "1:1", "One-on-one", "/ˌwʌn ɑːn ˈwʌn/", "Buổi gặp riêng định kỳ giữa quản lý và nhân viên", "Trao đổi tiến độ, vướng mắc, phát triển nghề nghiệp.", "", "one on one"],
+["tl", "Figma", "", "/ˈfɪɡmə/", "Công cụ thiết kế giao diện cộng tác trên trình duyệt", "Là tiêu chuẩn của ngành hiện nay.", "", ""],
+["tl", "FigJam", "", "/ˈfɪɡdʒæm/", "Bảng trắng online của Figma", "Dùng cho workshop, user flow, affinity mapping.", "", ""],
+["tl", "Jira", "", "/ˈdʒiːrə/", "Công cụ quản lý backlog, sprint và ticket của Atlassian", "", "Atlassian đọc /ˈdʒiːrə/: âm đầu /dʒ/, nguyên âm dài /iː/.", ""],
+["tl", "Confluence", "", "/ˈkɑːnfluəns/", "Wiki tài liệu của Atlassian", "Hay dùng để viết PRD, spec, biên bản họp.", "", ""],
+["tl", "Notion", "", "/ˈnoʊʃən/", "Công cụ ghi chú và tài liệu dạng khối", "Nhiều startup dùng thay Confluence.", "", ""],
+["tl", "Miro", "", "/ˈmiːroʊ/", "Bảng trắng online cho workshop, journey map, brainstorm", "", "", ""],
+["tl", "Maze", "", "/meɪz/", "Công cụ test unmoderated", "Gắn prototype Figma, giao nhiệm vụ, đo tỉ lệ thành công và heatmap.", "", ""],
+["tl", "Hotjar", "", "/ˈhɑːtdʒɑːr/", "Công cụ heatmap và ghi lại phiên sử dụng thật của người dùng trên website", "", "", ""],
+["tl", "Mixpanel / Amplitude", "", "/ˈmɪkspænəl/ · /ˈæmplətuːd/", "Công cụ product analytics", "Đo event, funnel, retention, cohort.", "", "Mixpanel, Amplitude"],
+["tl", "GA4", "Google Analytics 4", "/ˌdʒiː eɪ ˈfɔːr/", "Công cụ analytics miễn phí của Google cho web và app", "Đo theo mô hình event.", "", "G A 4"],
+["tl", "Storybook", "", "/ˈstɔːribʊk/", "Công cụ hiển thị và tài liệu hoá component code tách khỏi app", "Hay dùng làm trang tham chiếu của design system.", "", ""],
+["tl", "Lottie", "", "/ˈlɑːti/", "Định dạng animation nhẹ (JSON) xuất từ After Effects", "Chạy được trên web và app.", "", ""]
+];
+</script>
+
+<script>
+(function(){
+  var CATS=[
+    ["ps","Product & Strategy","Chiến lược sản phẩm"],
+    ["dr","Discovery & Research","Khám phá và nghiên cứu"],
+    ["ux","UX & Interaction","Trải nghiệm và tương tác"],
+    ["ui","UI & Visual","Giao diện và thị giác"],
+    ["ds","Design System","Hệ thống thiết kế"],
+    ["ag","Agile & Delivery","Quy trình và bàn giao"],
+    ["mg","Metrics & Growth","Đo lường và tăng trưởng"],
+    ["en","Engineering","Kỹ thuật cho designer"],
+    ["bz","Business & Retail","Kinh doanh, TMĐT và POS"],
+    ["tm","Team & Roles","Vai trò và tổ chức"],
+    ["tl","Tools","Công cụ"]
+  ];
+  function norm(s){return String(s).toLowerCase().replace(/đ/g,"d").normalize("NFD").replace(/[̀-ͯ]/g,"");}
+  function esc(s){return String(s).replace(/[&<>"']/g,function(ch){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];});}
+
+  /* Row format: [group, term, full form, IPA, meaning, explanation, pronunciation note, spoken text override] */
+  var data=(window.T||[]).map(function(r){
+    var d={c:r[0],t:r[1],f:r[2]||"",p:r[3]||"",m:r[4]||"",e:r[5]||"",x:r[6]||"",s:r[7]||""};
+    d.n=norm([d.t,d.f,d.m,d.e,d.x].join(" "));
+    return d;
+  });
+
+  var canSpeak=("speechSynthesis" in window)&&("SpeechSynthesisUtterance" in window);
+  function spoken(d){
+    if(d.s)return d.s;
+    var t=d.t.replace(/\s*\(.*?\)\s*/g," ").trim();
+    if(/^[A-Z0-9]{2,6}$/.test(t))return t.split("").join(" ");
+    return t.replace(/\s*\/\s*/g,", ");
+  }
+  function speak(text){
+    try{
+      var ss=window.speechSynthesis;ss.cancel();
+      var u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=0.85;
+      var vs=ss.getVoices()||[];
+      var v=vs.find(function(x){return /^en[-_]US/i.test(x.lang);});
+      if(v)u.voice=v;
+      ss.speak(u);
+    }catch(e){}
+  }
+
+  var $=function(id){return document.getElementById(id);};
+  var tbl=$("tbl"),q=$("q"),grp=$("grp"),notes=$("notes"),empty=$("empty"),status=$("status");
+  var bar=document.querySelector(".bar"),main=document.querySelector("main");
+  var state={nq:"",cat:"",notes:false};
+
+  $("s-total").textContent=data.length;
+  grp.innerHTML='<option value="">Tất cả nhóm ('+data.length+')</option>'+CATS.map(function(c){
+    var n=data.filter(function(d){return d.c===c[0];}).length;
+    return '<option value="'+c[0]+'">'+esc(c[1])+' ('+n+')</option>';
+  }).join("");
+
+  var HEAD='<colgroup><col class="c1"><col class="c2"><col></colgroup>'+
+    '<thead class="vh"><tr><th scope="col">Thuật ngữ</th><th scope="col">Phiên âm</th><th scope="col">Nghĩa và giải thích</th></tr></thead>';
+  var SPEAKER='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none"/><path d="M18.5 5.5a9 9 0 0 1 0 13" fill="none"/></svg>';
+
+  function row(d){
+    /* One line per variant; each word is an inline-block so a line breaks at spaces before it breaks inside a word */
+    var ipa=d.p.split(" · ").map(function(v){
+      return '<span class="v">'+v.split(" ").map(function(w){return '<span class="w">'+esc(w)+'</span>';}).join(" ")+'</span>';
+    }).join("");
+    return '<tr class="r">'+
+      '<td class="ct"><span class="t">'+esc(d.t)+'</span>'+(d.f?'<span class="f">'+esc(d.f)+'</span>':'')+'</td>'+
+      '<td class="cp"><div class="pr">'+
+        (canSpeak?'<button type="button" class="say" data-say="'+esc(spoken(d))+'" aria-label="Nghe phát âm '+esc(d.t)+'" title="Nghe phát âm">'+SPEAKER+'</button>':'')+
+        '<span class="ipa">'+ipa+'</span></div></td>'+
+      '<td class="cm"><p class="m">'+esc(d.m)+'</p>'+
+        (d.e?'<p class="e">'+esc(d.e)+'</p>':'')+
+        (d.x?'<p class="n">'+esc(d.x)+'</p>':'')+'</td>'+
+    '</tr>';
+  }
+
+  function passes(d){
+    if(state.cat&&d.c!==state.cat)return false;
+    if(state.notes&&!d.x)return false;
+    if(state.nq&&d.n.indexOf(state.nq)<0)return false;
+    return true;
+  }
+
+  function render(){
+    var html=HEAD,shown=0;
+    CATS.forEach(function(c){
+      var items=data.filter(function(d){return d.c===c[0]&&passes(d);});
+      if(!items.length)return;
+      shown+=items.length;
+      html+='<tbody><tr class="g"><th colspan="3" scope="rowgroup"><div class="gh">'+
+        '<span class="gn">'+esc(c[1])+'</span><span class="gv">'+esc(c[2])+'</span>'+
+        '<span class="gc">'+items.length+' thuật ngữ</span></div></th></tr>'+
+        items.map(row).join("")+'</tbody>';
+    });
+    tbl.innerHTML=html;
+    tbl.hidden=!shown;
+    empty.hidden=!!shown;
+    if(!shown){
+      var qq=q.value.trim();
+      empty.innerHTML='Không có thuật ngữ nào khớp'+(qq?' “'+esc(qq)+'”':'')+'. Thử từ khoá ngắn hơn hoặc <button type="button" class="link" id="reset">xoá bộ lọc</button>.';
+    }
+    status.textContent='Đang hiện '+shown+' trên '+data.length+' thuật ngữ';
+  }
+
+  /* After a filter change, bring the top of the table back under the bar if the reader had scrolled past it */
+  function toTop(){
+    var y=main.getBoundingClientRect().top+window.scrollY-bar.offsetHeight;
+    if(window.scrollY>y)window.scrollTo(0,y);
+  }
+  function update(){
+    state.nq=norm(q.value.trim());
+    state.cat=grp.value;
+    state.notes=notes.checked;
+    render();
+    toTop();
+  }
+
+  q.addEventListener("input",update);
+  grp.addEventListener("change",update);
+  notes.addEventListener("change",update);
+  tbl.addEventListener("click",function(e){
+    var s=e.target.closest(".say");
+    if(s)speak(s.dataset.say);
+  });
+  empty.addEventListener("click",function(e){
+    if(!e.target.closest("#reset"))return;
+    q.value="";grp.value="";notes.checked=false;
+    update();
+    q.focus();
+  });
+  document.addEventListener("keydown",function(e){
+    var el=e.target;
+    if(e.key==="/"&&!(el instanceof HTMLInputElement)&&!(el instanceof HTMLSelectElement)){e.preventDefault();q.focus();}
+  });
+  update();
+})();
+</script>
+</body>
+</html>
