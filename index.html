@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Product Design Lexicon</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%3E%20%3Cmask%20id=%22f%22%3E%3Crect%20x=%222%22%20y=%222%22%20width=%2220%22%20height=%2220%22%20rx=%225.5%22%20fill=%22%23fff%22/%3E%20%3Crect%20x=%2212%22%20y=%2212%22%20width=%2212.5%22%20height=%2212.5%22%20rx=%224%22%20fill=%22%23000%22/%3E%3C/mask%3E%20%3Crect%20x=%222%22%20y=%222%22%20width=%2220%22%20height=%2220%22%20rx=%225.5%22%20fill=%22%234D8DFF%22%20mask=%22url%28%23f%29%22/%3E%20%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Lora:ital,wght@0,400;0,500;1,400&family=Schibsted+Grotesk:wght@500&display=swap">
 <style>
 /* Layout: one plain three-column table (term | pronunciation | meaning) that reads like a table in a Claude conversation. A sticky bar holds search, the group filter, the mode button and the column labels. Neutral greys only, two weights (400, 500), two text sizes inside the table (15 and 13). The book mode (button "Chế độ sách") swaps the table for pages of a few terms each, grouped in chapters, on an aged-paper tone. The contents page leads the book unless a search is active. */
 :root{
@@ -165,12 +166,35 @@ col.c2{width:var(--c2)}
 }
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
+<style>
+/* "Powered by An Ha" lockup (standalone page only): one block right of title + subtitle, centred on both lines, right edge on the table edge */
+.tophead{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:center}
+.tophead h1{grid-area:1/1}
+.tophead .sub{grid-area:2/1}
+.brand{grid-area:1/2/span 2/auto;display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none}
+.brand svg{display:block;flex:none;width:36px;height:36px}
+.brand .lk{display:flex;flex-direction:column;gap:2px}
+.brand .pw{font-size:10px;line-height:12px;color:var(--text-3)}
+.brand .nm{font-family:"Schibsted Grotesk",var(--font);font-size:21px;font-weight:500;line-height:22px;letter-spacing:-.025em}
+.brand:hover .nm{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:600px){
+  .tophead{column-gap:16px}
+  .tophead .sub{grid-column:1/-1}
+  .brand{grid-area:1/2;gap:7px}
+  .brand svg{width:26px;height:26px}
+  .brand .pw{display:none}
+  .brand .nm{font-size:15px;line-height:18px}
+}
+</style>
 </head>
 <body>
 <header class="top">
   <div class="wrap">
-    <h1>Product Design Lexicon</h1>
-    <p class="sub"><span id="s-total">310</span> thuật ngữ product design và product development, kèm phiên âm IPA giọng Mỹ và giải thích tiếng Việt.</p>
+    <div class="tophead">
+      <h1>Product Design Lexicon</h1>
+      <p class="sub"><span id="s-total">325</span> thuật ngữ Product Design &amp; Development</p>
+      <a class="brand" href="https://anha.design" aria-label="Powered by An Ha, anha.design" title="anha.design"><svg viewBox="2.5 2.5 19 19" width="36" height="36" aria-hidden="true" focusable="false"><mask id="mk"><rect x="2.5" y="2.5" width="19" height="19" rx="6" fill="#fff"/><rect x="12.6" y="12.6" width="11" height="11" rx="4.2" fill="#000"/></mask><rect x="2.5" y="2.5" width="19" height="19" rx="6" fill="#4D8DFF" mask="url(#mk)"/></svg><span class="lk"><span class="pw">Powered by</span><span class="nm">An Ha</span></span></a>
+    </div>
   </div>
 </header>
 
@@ -281,6 +305,7 @@ window.T=[
 ["dr", "Double Diamond", "", "/ˌdʌbəl ˈdaɪmənd/", "Mô hình hai hình thoi", "Discover và Define (tìm đúng vấn đề), Develop và Deliver (tìm đúng giải pháp). Mỗi hình thoi gồm mở rộng rồi thu hẹp.", "", ""],
 ["ux", "UX", "User Experience", "/ˌjuː ˈɛks/", "Trải nghiệm người dùng", "Toàn bộ cảm nhận và hiệu quả khi người dùng tương tác với sản phẩm, không chỉ giao diện.", "", ""],
 ["ux", "UI", "User Interface", "/ˌjuː ˈaɪ/", "Giao diện người dùng", "Phần nhìn thấy và chạm được, như màn hình, nút, chữ, màu.", "", ""],
+["ux", "CX", "Customer Experience", "/ˌsiː ˈɛks/", "Trải nghiệm khách hàng", "Trải nghiệm của khách trên mọi điểm chạm với doanh nghiệp, kể cả sales, giao hàng, hỗ trợ. Rộng hơn UX, vốn chỉ nói về việc dùng sản phẩm.", "", ""],
 ["ux", "IA", "Information Architecture", "/ˌaɪ ˈeɪ/", "Kiến trúc thông tin", "Cách tổ chức, gắn nhãn và phân cấp nội dung để người dùng tìm được thứ họ cần.", "", ""],
 ["ux", "IxD", "Interaction Design", "/ˌaɪ ɛks ˈdiː/", "Thiết kế tương tác", "Định nghĩa cách hệ thống phản hồi hành động của người dùng (trạng thái, chuyển cảnh, phản hồi).", "", "I X D"],
 ["ux", "User flow", "", "/ˈjuːzɚ floʊ/", "Sơ đồ các bước và nhánh quyết định", "Người dùng đi qua các bước này để hoàn thành một mục tiêu.", "", ""],
@@ -379,8 +404,12 @@ window.T=[
 ["ag", "Timebox", "", "/ˈtaɪmbɑːks/", "Giới hạn cứng thời gian cho một việc hoặc cuộc họp", "Hết giờ thì dừng lại và quyết định bước tiếp.", "", ""],
 ["ag", "Blocker", "", "/ˈblɑːkɚ/", "Vướng mắc khiến công việc không thể tiếp tục", "Cần người khác gỡ.", "", ""],
 ["ag", "Dependency", "", "/dɪˈpɛndənsi/", "Phụ thuộc", "Việc này phải chờ việc khác hoặc team khác làm xong.", "", ""],
+["ag", "Brief", "", "/briːf/", "Bản yêu cầu client giao cho agency hoặc team", "Mục tiêu, đối tượng, phạm vi, ngân sách, deadline. Brief thiếu rõ thì dễ phát sinh revision và change request; khác proposal là đề xuất ngược lại của bên làm.", "", ""],
+["ag", "RFP / RFQ", "Request for Proposal / Quotation", "/ˌɑːr ɛf ˈpiː/ · /ˌɑːr ɛf ˈkjuː/", "Thư mời nộp đề xuất / thư mời báo giá", "Client gửi nhiều vendor để chọn bên làm: RFP hỏi giải pháp kèm giá, RFQ chỉ hỏi giá cho yêu cầu đã rõ. Vendor trả lời bằng proposal.", "", "R F P, R F Q"],
+["ag", "Proposal", "", "/prəˈpoʊzəl/", "Bản đề xuất bằng văn bản gửi client", "Nêu giải pháp, phạm vi, tiến độ và giá để client chọn. Trả lời cho RFP; khác pitch là buổi trình bày, và khi được chọn thì chốt thành SOW.", "", ""],
 ["ag", "Pitch", "", "/pɪtʃ/", "Buổi trình bày để giành dự án hoặc vốn đầu tư", "Có agency pitch, investor pitch, elevator pitch, pitch ý tưởng in-house. Khác proposal (văn bản) và brief (đề bài của client); pitch không phí là spec work.", "", ""],
 ["ag", "SOW", "Statement of Work", "/ˌɛs oʊ ˈdʌbljuː/", "Văn bản cam kết về phạm vi công việc", "Ghi scope, deliverable, timeline và phí của một đợt làm việc. Khác BRD (nhu cầu nghiệp vụ), thường đi sau RFP và proposal.", "Đọc từng chữ S-O-W, không đọc thành từ ‘sow’.", ""],
+["ag", "Deliverable", "", "/dɪˈlɪvərəbəl/", "Sản phẩm bàn giao được ghi trong hợp đồng", "Như wireframe, prototype, design system, file source. Nghiệm thu theo deliverable đã ghi trong SOW; thêm hoặc đổi deliverable thì qua change request.", "", ""],
 ["ag", "BRD", "Business Requirements Document", "/ˌbiː ɑːr ˈdiː/", "Tài liệu yêu cầu nghiệp vụ", "Doanh nghiệp cần gì và vì sao, chưa nói tới giải pháp hay màn hình. BA viết, khách hàng sign-off, đổi phải qua CR; khác PRD của PM, đứng trước SRS.", "", ""],
 ["ag", "SRS", "Software Requirements Specification", "/ˌɛs ɑːr ˈɛs/", "Đặc tả yêu cầu phần mềm", "Hệ thống phải làm gì và đạt chất lượng gì (functional và non-functional). Chi tiết hoá BRD, khác tech spec; chuẩn IEEE 830, nay là ISO/IEC/IEEE 29148.", "‘SRS’ còn là spaced repetition system, hệ thống ôn từ ngắt quãng như Anki.", ""],
 ["ag", "FRS", "Functional Requirements Specification", "/ˌɛf ɑːr ˈɛs/", "Đặc tả yêu cầu chức năng", "Chỉ phần functional của SRS, không gồm non-functional. Nhiều nơi dùng FRS và SRS thay cho nhau.", "", ""],
@@ -455,12 +484,18 @@ window.T=[
 ["en", "Spike", "", "/spaɪk/", "Task nghiên cứu kỹ thuật có timebox", "Giảm rủi ro trước khi ước lượng hoặc build.", "", ""],
 ["en", "i18n / l10n", "Internationalization / Localization", "/ˌɪntɚˌnæʃənələˈzeɪʃən/ · /ˌloʊkələˈzeɪʃən/", "Chuẩn bị hỗ trợ nhiều ngôn ngữ (i18n) / dịch và điều chỉnh cho từng thị trường (l10n)", "Ví dụ tiếng Việt, đơn vị VND.", "Đọc ‘I-eighteen-N’ và ‘L-ten-N’: con số ở giữa là số chữ cái bị lược bớt.", "I eighteen N, L ten N"],
 ["en", "Git", "", "/ɡɪt/", "Hệ thống quản lý phiên bản code", "GitHub và GitLab là các nền tảng lưu trữ dựa trên Git.", "Âm g cứng /ɡ/ như trong ‘get’, không đọc /dʒ/.", ""],
+["en", "Repo", "Repository", "/ˈriːpoʊ/", "Kho lưu trữ code và lịch sử thay đổi", "Mỗi sản phẩm hoặc thư viện thường có một repo trên GitHub hoặc GitLab. Design system hay có repo riêng cho token và component code.", "Nhấn âm đầu /ˈriː/, khác ‘report’ /rɪˈpɔːrt/.", "ree poh"],
+["en", "Branch", "", "/bræntʃ/", "Nhánh code tách ra từ nhánh chính", "Dev làm tính năng trên nhánh riêng rồi mở pull request để gộp vào main. Figma cũng có branch cho file thiết kế.", "", ""],
+["en", "Commit", "", "/kəˈmɪt/", "Một lần lưu thay đổi vào repo", "Kèm commit message mô tả đã đổi gì. Lịch sử commit cho phép xem lại hoặc hoàn tác từng thay đổi.", "", ""],
 ["bz", "B2B / B2C", "Business-to-Business / Business-to-Consumer", "/ˌbiː tə ˈbiː/ · /ˌbiː tə ˈsiː/", "Bán cho doanh nghiệp hoặc bán cho người tiêu dùng cá nhân", "POS là sản phẩm B2B, nhưng màn hình hiển thị cho khách lại là trải nghiệm B2C.", "", "B to B, B to C"],
 ["bz", "SaaS", "Software as a Service", "/sæs/", "Phần mềm thuê bao dùng qua internet", "Trả phí theo tháng hoặc năm, không phải cài đặt và mua đứt.", "Đọc liền thành một từ /sæs/, giống ‘sass’.", "sass"],
 ["bz", "Subscription", "", "/səbˈskrɪpʃən/", "Mô hình thuê bao", "Trả phí định kỳ.", "", ""],
 ["bz", "Freemium", "", "/ˈfriːmiəm/", "Bản cơ bản miễn phí", "Trả tiền để mở các tính năng nâng cao.", "", ""],
 ["bz", "White-label", "", "/ˌwaɪt ˈleɪbəl/", "Sản phẩm dựng sẵn để khách gắn thương hiệu riêng", "Gắn logo, màu của khách. Design system cần theming tốt mới làm được điều này.", "", ""],
 ["bz", "In-house vs Outsourcing", "", "/ˈɪnhaʊs/ · /ˈaʊtsɔːrsɪŋ/", "Tự làm sản phẩm của mình / làm thuê theo dự án cho khách hàng", "Công ty product làm in-house, công ty service làm outsource; thuê agency cho một mảng cũng là outsource. Luồng thường gặp: RFP → proposal → SOW → BRD → SRS → UAT.", "", "in-house versus outsourcing"],
+["bz", "Fixed price / T&M", "Fixed price / Time and Material", "/ˌfɪkst ˈpraɪs/ · /ˌtaɪm ən məˈtɪriəl/", "Giá trọn gói / tính theo công thực tế", "Fixed price chốt giá theo scope đã ký, đổi scope thì qua change request. T&M tính theo công thực tế nên linh hoạt, hợp với scope chưa rõ.", "", "fixed price, time and material"],
+["bz", "Retainer", "", "/rɪˈteɪnɚ/", "Phí cố định hằng tháng để giữ nguồn lực", "Client trả đều mỗi tháng cho một lượng giờ công hoặc nhân sự. Hay gặp ở agency; khác fixed price (theo dự án) và T&M (theo công thực tế).", "", ""],
+["bz", "SLA", "Service Level Agreement", "/ˌɛs ɛl ˈeɪ/", "Cam kết mức độ dịch vụ", "Ghi thời gian phản hồi, thời gian xử lý, uptime mà vendor cam kết, kèm chế tài nếu vi phạm. Hay gặp trong hợp đồng support và hosting.", "", ""],
 ["bz", "Omnichannel", "", "/ˈɑːmnɪˌtʃænəl/", "Đa kênh liền mạch", "Cửa hàng, web, app, sàn TMĐT dùng chung tồn kho, khách hàng và khuyến mãi. Khác multichannel, nơi các kênh chạy rời nhau.", "", ""],
 ["bz", "GMV", "Gross Merchandise Value", "/ˌdʒiː ɛm ˈviː/", "Tổng giá trị hàng hoá giao dịch qua nền tảng trong một kỳ", "Chưa trừ huỷ, hoàn và chiết khấu.", "", ""],
 ["bz", "AOV", "Average Order Value", "/ˌeɪ oʊ ˈviː/", "Giá trị đơn hàng trung bình = doanh thu ÷ số đơn", "Upsell và combo giúp tăng AOV.", "", ""],
@@ -475,6 +510,9 @@ window.T=[
 ["bz", "Void", "", "/vɔɪd/", "Huỷ giao dịch trước khi chốt ca hoặc quyết toán", "Khác refund là hoàn tiền sau khi giao dịch đã hoàn tất.", "", ""],
 ["bz", "Refund / Return", "", "/ˈriːfʌnd/ · /rɪˈtɝːn/", "Hoàn tiền cho khách / nhận lại hàng khách trả", "Hai việc hay đi cùng nhau nhưng là hai nghiệp vụ khác nhau.", "", ""],
 ["bz", "Payment gateway", "", "/ˈpeɪmənt ˈɡeɪtweɪ/", "Cổng thanh toán", "Dịch vụ trung gian xử lý giao dịch thẻ và ví giữa merchant và ngân hàng.", "", ""],
+["bz", "KYC", "Know Your Customer", "/ˌkeɪ waɪ ˈsiː/", "Quy trình xác minh danh tính khách hàng", "Bắt buộc với ngân hàng, ví điện tử trước khi mở tài khoản, nhằm chống gian lận và rửa tiền (AML).", "", ""],
+["bz", "eKYC", "electronic Know Your Customer", "/ˌiː ˌkeɪ waɪ ˈsiː/", "Định danh khách hàng điện tử, làm từ xa qua app", "Chụp CCCD, quét chip NFC, quét khuôn mặt rồi xác nhận OTP. Ở Việt Nam, ngân hàng dùng eKYC để mở tài khoản và xác thực sinh trắc học khi chuyển tiền.", "Đọc từng chữ e-K-Y-C; chữ e đọc là /iː/.", "E K Y C"],
+["bz", "Liveness detection", "", "/ˈlaɪvnəs dɪˈtɛkʃən/", "Kiểm tra người thật đang đứng trước camera", "Bước trong eKYC bắt người dùng quay mặt hoặc chớp mắt để loại ảnh in, video quay sẵn và deepfake. Cần hướng dẫn rõ vì đây là bước dễ bị bỏ dở.", "‘Live’ đọc /laɪv/ như trong ‘alive’, không đọc /lɪv/.", ""],
 ["bz", "Upsell / Cross-sell", "", "/ˈʌpsɛl/ · /ˈkrɑːs sɛl/", "Bán bản cao hơn / bán thêm món liên quan", "Ví dụ size lớn hơn, gói cao cấp hơn / mua cà phê thì gợi ý thêm bánh.", "", "upsell, cross-sell"],
 ["bz", "Loyalty program", "", "/ˈlɔɪəlti ˈproʊɡræm/", "Chương trình khách hàng thân thiết", "Tích điểm, hạng thành viên, ưu đãi riêng.", "", ""],
 ["bz", "Voucher", "", "/ˈvaʊtʃɚ/", "Phiếu hoặc mã giảm giá", "Dùng khi thanh toán.", "", ""],
@@ -491,6 +529,7 @@ window.T=[
 ["tm", "PO", "Product Owner", "/ˌpiː ˈoʊ/", "Vai trò trong Scrum", "Sở hữu backlog của một team, viết story, nghiệm thu. Ở nhiều công ty, PO thiên về thực thi còn PM thiên về chiến lược.", "", ""],
 ["tm", "Project Manager", "", "/ˈprɑːdʒɛkt ˈmænədʒɚ/", "Quản lý dự án", "Phạm vi, tiến độ, nguồn lực, rủi ro. Lo làm đúng hạn; khác Product Manager là người lo làm đúng sản phẩm.", "", ""],
 ["tm", "BA", "Business Analyst", "/ˌbiː ˈeɪ/", "Chuyên viên phân tích nghiệp vụ", "Lấy yêu cầu, viết BRD/SRS, làm cầu nối giữa khách hàng và dev. Phổ biến ở công ty outsource.", "", ""],
+["tm", "CX Engineer", "Customer Experience Engineer", "/ˌsiː ˈɛks ˌɛndʒəˈnɪr/", "Kỹ sư hỗ trợ kỹ thuật, nối khách hàng với product và dev", "Nhận các ca kỹ thuật khó từ support: điều tra lỗi, tích hợp, cấu hình, rồi chuyển root cause về dev và product. Phạm vi thay đổi theo từng công ty.", "", "C X Engineer"],
 ["tm", "Product designer", "", "/ˈprɑːdʌkt dɪˈzaɪnɚ/", "Designer chịu trách nhiệm cả bài toán sản phẩm", "Research, UX, UI, phối hợp đo kết quả, không chỉ vẽ màn hình.", "", ""],
 ["tm", "UX researcher", "", "/ˌjuː ɛks rɪˈsɝːtʃɚ/", "Người chuyên lên kế hoạch và thực hiện nghiên cứu người dùng", "Tổng hợp insight cho team.", "", ""],
 ["tm", "Tech lead", "", "/ˈtɛk liːd/", "Dev chính của team", "Quyết định hướng kỹ thuật, review code, ước lượng độ phức tạp.", "", ""],
