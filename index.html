@@ -7,9 +7,9 @@
 <title>Product Design Lexicon</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
 <style>
-/* Layout: one plain three-column table (term | pronunciation | meaning) that reads like a table in a Claude conversation. A sticky bar holds search, the group filter and the column labels. Neutral greys only, two weights (400, 500), two text sizes inside the table (15 and 13). */
+/* Layout: one plain three-column table (term | pronunciation | meaning) that reads like a table in a Claude conversation. A sticky bar holds search, the group filter, the mode button and the column labels. Neutral greys only, two weights (400, 500), two text sizes inside the table (15 and 13). The book mode (button "Chế độ sách") swaps the table for pages of a few terms each, grouped in chapters, on an aged-paper tone. The contents page leads the book unless a search is active. */
 :root{
   --bg:#FAF9F5;
   --field:#FFFFFF;
@@ -20,6 +20,7 @@
   --line-2:#CFCDC5;
   --hover:#EEECE5;
   --font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --serif:"Lora",Georgia,"Times New Roman",serif;
   --c1:23%;
   --c2:27%;
 }
@@ -33,10 +34,17 @@
   --bg:#262624;--field:#30302E;--text:#ECEAE3;--text-2:#B5B3AA;--text-3:#9C9A92;--line:#3A3A37;--line-2:#55544F;--hover:#383836;
   color-scheme:dark;
 }
+/* Book mode: the whole page takes an aged-paper tone through the same tokens, so the bar and the controls follow without extra rules. The paper is dimmed in dark mode so it stays easy on the eyes. */
+:root.book{--bg:#E4D9BE;--field:#EDE4CD;--text:#33291D;--text-2:#5A4C38;--text-3:#6B5C45;--line:#D0C3A4;--line-2:#BBAC8A;--hover:#DBCFB2;color-scheme:light}
+@media (prefers-color-scheme: dark){
+  :root.book:not([data-theme="light"]){--bg:#B9AD8D;--field:#C3B898;--text:#241E14;--text-2:#3A3024;--text-3:#473C2C;--line:#A79B7B;--line-2:#8F8364;--hover:#AEA282;color-scheme:light}
+}
+:root.book[data-theme="dark"]{--bg:#B9AD8D;--field:#C3B898;--text:#241E14;--text-2:#3A3024;--text-3:#473C2C;--line:#A79B7B;--line-2:#8F8364;--hover:#AEA282;color-scheme:light}
 body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;font-weight:400;line-height:22px;-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
 .wrap{max-width:960px;margin:0 auto;padding-left:max(20px, env(safe-area-inset-left,0px));padding-right:max(20px, env(safe-area-inset-right,0px))}
 .vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[hidden]{display:none!important}
 :focus-visible{outline:2px solid var(--text);outline-offset:2px}
 
 /* Masthead */
@@ -47,7 +55,7 @@ h1{margin:0;font-size:22px;font-weight:500;line-height:1.25;letter-spacing:-0.01
 /* Sticky bar: controls, then the column labels */
 .bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line-2)}
 .ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding-top:10px}
-.search{position:relative;flex:1 1 220px;min-width:0}
+.search{position:relative;flex:1 1 160px;min-width:0}
 .search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--text-3);pointer-events:none}
 .search input,.sel select{box-sizing:border-box;height:36px;border:1px solid var(--line-2);border-radius:8px;background:var(--field);color:var(--text);font:inherit;font-size:14px}
 .search input{width:100%;padding:0 12px 0 34px}
@@ -57,7 +65,13 @@ h1{margin:0;font-size:22px;font-weight:500;line-height:1.25;letter-spacing:-0.01
 .sel::after{content:"";position:absolute;right:13px;top:50%;width:6px;height:6px;border-right:1.5px solid var(--text-3);border-bottom:1.5px solid var(--text-3);transform:translateY(-70%) rotate(45deg);pointer-events:none}
 .chk{flex:none;display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--text-2);white-space:nowrap;cursor:pointer}
 .chk input{width:15px;height:15px;margin:0;accent-color:var(--text);cursor:pointer}
+.mode{flex:none;display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 12px;border:1px solid var(--line-2);border-radius:8px;background:var(--field);color:var(--text);font:inherit;font-size:14px;cursor:pointer}
+.mode:hover{background:var(--hover)}
+.mode[aria-pressed="true"]{background:var(--text);border-color:var(--text);color:var(--bg)}
+.mode .m{display:none}
 .cols{display:grid;grid-template-columns:var(--c1) var(--c2) 1fr;padding:12px 0 7px;font-size:13px;line-height:18px;color:var(--text-3)}
+html.book .cols,html.book .top{display:none}
+html.book .ctl{padding-bottom:10px}
 
 /* The table */
 main.wrap{padding-block:0 48px}
@@ -87,6 +101,45 @@ col.c2{width:var(--c2)}
 .link{padding:0;border:0;background:none;color:var(--text);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .foot{margin:28px 0 0;max-width:75ch;font-size:13px;line-height:19px;color:var(--text-3)}
 
+/* Book mode: chapters follow the groups; a contents page leads when more than one chapter shows */
+.book-view{padding-top:20px}
+.spread{display:grid;grid-template-columns:minmax(0,1fr);max-width:640px;margin:0 auto}
+.pg{display:flex;flex-direction:column;box-sizing:border-box;min-height:var(--pgh,640px);padding:4px 0 8px}
+.ph{display:flex;justify-content:space-between;gap:12px;padding-bottom:8px;border-bottom:1px solid var(--line-2);font-family:var(--serif);font-style:italic;font-size:13px;line-height:18px;color:var(--text-3)}
+.ch{padding:10px 0 14px;border-bottom:1px solid var(--line-2)}
+.chn{margin:0;font-family:var(--serif);font-style:italic;font-size:14px;line-height:20px;color:var(--text-3)}
+.ch h2{margin:2px 0 0;font-family:var(--serif);font-size:28px;font-weight:500;line-height:1.2}
+.chv{margin:4px 0 0;font-family:var(--serif);font-size:15px;line-height:22px;color:var(--text-2)}
+.en{padding:14px 0;border-bottom:1px solid var(--line)}
+.el .en:last-child{border-bottom:0}
+.et{display:block;font-family:var(--serif);font-size:19px;font-weight:500;line-height:26px}
+.en .f{margin-top:-1px}
+.en .pr{margin:3px 0 5px}
+.em{margin:0;font-family:var(--serif);font-size:16px;line-height:25px;text-wrap:pretty}
+.ee{margin:3px 0 0;font-family:var(--serif);font-size:14.5px;line-height:22px;color:var(--text-2);text-wrap:pretty}
+.en .n{font-family:var(--serif);font-size:14px;line-height:21px}
+.pf{margin-top:auto;padding-top:16px;text-align:center;font-family:var(--serif);font-size:14px;color:var(--text-3)}
+.tt{margin:10px 0 8px;font-family:var(--serif);font-size:28px;font-weight:500;line-height:1.2}
+.tl{margin:0;padding:0;list-style:none}
+.tj{display:flex;align-items:center;width:100%;padding:9px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--text);font:inherit;text-align:left;cursor:pointer}
+.tj:hover .tg{text-decoration:underline;text-underline-offset:3px}
+.tn{flex:none;width:30px;font-family:var(--serif);font-style:italic;color:var(--text-3)}
+.tc{min-width:0}
+.tg{display:block;font-family:var(--serif);font-size:17px;font-weight:500;line-height:24px}
+.tv{display:block;font-size:13px;line-height:19px;color:var(--text-2)}
+.td{flex:1;min-width:12px;margin:0 10px;border-bottom:1px dotted var(--line-2)}
+.tp{flex:none;font-family:var(--serif);font-variant-numeric:tabular-nums;color:var(--text-2)}
+.flip{position:sticky;bottom:0;display:flex;align-items:center;justify-content:center;gap:12px;margin-top:16px;padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line-2)}
+.flip button{height:36px;padding:0 14px;border:1px solid var(--line-2);border-radius:8px;background:var(--field);color:var(--text);font:inherit;font-size:14px;cursor:pointer}
+.flip button:hover:not(:disabled){background:var(--hover)}
+.flip button:disabled{opacity:.4;cursor:default}
+.pos{min-width:132px;text-align:center;font-size:14px;color:var(--text-2);font-variant-numeric:tabular-nums}
+@media (min-width:1000px){
+  .spread{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}
+  .pg:nth-child(odd){padding-right:36px;background:linear-gradient(to left,rgba(80,56,20,.10),transparent 44px)}
+  .pg:nth-child(even){padding-left:36px;border-left:1px solid var(--line-2);background:linear-gradient(to right,rgba(80,56,20,.10),transparent 44px)}
+}
+
 /* Phone: each row stacks as term + pronunciation, then meaning */
 @media (max-width:600px){
   .top .wrap{padding-block:20px 10px}
@@ -96,6 +149,8 @@ col.c2{width:var(--c2)}
   .search{flex-basis:100%}
   .sel{flex:1 1 0}
   .sel select{width:100%}
+  .chk .lg,.mode .d{display:none}
+  .mode .m{display:inline}
   .gn{flex:1 1 auto}
   .gv{order:3;flex-basis:100%}
   #tbl,#tbl tbody,#tbl tr,#tbl th,#tbl td{display:block}
@@ -104,6 +159,8 @@ col.c2{width:var(--c2)}
   #tbl .r td{padding:0;border:0}
   #tbl .r .cp{flex:1 1 auto}
   #tbl .r .cm{flex:1 1 100%;margin-top:2px}
+  .ch h2,.tt{font-size:24px}
+  .pos{min-width:96px}
 }
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
@@ -112,7 +169,7 @@ col.c2{width:var(--c2)}
 <header class="top">
   <div class="wrap">
     <h1>Product Design Lexicon</h1>
-    <p class="sub"><span id="s-total">300</span> thuật ngữ product design và product development, kèm phiên âm IPA giọng Mỹ và giải thích tiếng Việt.</p>
+    <p class="sub"><span id="s-total">310</span> thuật ngữ product design và product development, kèm phiên âm IPA giọng Mỹ và giải thích tiếng Việt.</p>
   </div>
 </header>
 
@@ -122,13 +179,17 @@ col.c2{width:var(--c2)}
       <label class="search" for="q">
         <span class="vh">Tìm thuật ngữ</span>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none"/><path d="m20 20-3.5-3.5" fill="none"/></svg>
-        <input id="q" type="search" placeholder="Tìm thuật ngữ hoặc nghĩa" autocomplete="off" spellcheck="false">
+        <input id="q" type="search" placeholder="Tìm thuật ngữ" autocomplete="off" spellcheck="false">
       </label>
       <label class="sel" for="grp">
         <span class="vh">Nhóm</span>
         <select id="grp"></select>
       </label>
-      <label class="chk" for="notes"><input type="checkbox" id="notes">Chỉ từ dễ đọc sai</label>
+      <label class="chk" for="notes"><input type="checkbox" id="notes"><span><span class="lg">Chỉ từ </span>dễ đọc sai</span></label>
+      <button type="button" class="mode" id="mode" aria-pressed="false" title="Chia nhóm và phân trang như một cuốn sách">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" fill="none"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" fill="none"/></svg>
+        <span class="d">Chế độ sách</span><span class="m">Sách</span>
+      </button>
     </div>
     <div class="cols" aria-hidden="true"><span>Thuật ngữ</span><span>Phiên âm</span><span>Nghĩa và giải thích</span></div>
   </div>
@@ -137,9 +198,18 @@ col.c2{width:var(--c2)}
 <main class="wrap">
   <p class="vh" id="status" aria-live="polite"></p>
   <table id="tbl"></table>
+  <section class="book-view" id="book" hidden aria-label="Sách thuật ngữ">
+    <div class="spread" id="spread"></div>
+    <nav class="flip" aria-label="Lật trang">
+      <button type="button" id="prev">‹ Trước</button>
+      <span class="pos" id="pos" aria-live="polite"></span>
+      <button type="button" id="next">Sau ›</button>
+    </nav>
+  </section>
   <p class="empty" id="empty" hidden></p>
-  <p class="foot">Phiên âm theo giọng Mỹ (General American). Chữ viết tắt đọc từng chữ cái, trừ những từ có ghi chú đọc liền. Nút loa dùng giọng đọc có sẵn trên thiết bị nên chất lượng tuỳ máy.</p>
+  <p class="foot">Phiên âm theo giọng Mỹ (General American). Chữ viết tắt đọc từng chữ cái, trừ những từ có ghi chú đọc liền. Nút loa dùng giọng đọc có sẵn trên thiết bị nên chất lượng tuỳ máy. Chế độ sách chia theo nhóm và phân trang, dùng phím mũi tên trái hoặc phải để lật trang.</p>
 </main>
+
 
 <script>
 window.T=[
@@ -148,6 +218,7 @@ window.T=[
 ["ps", "Roadmap", "", "/ˈroʊdmæp/", "Lộ trình sản phẩm theo thời gian", "Chia theo quý hoặc Now / Next / Later. Roadmap tốt xếp theo vấn đề và outcome, không chỉ là danh sách tính năng có deadline.", "", ""],
 ["ps", "Backlog", "", "/ˈbæklɑːɡ/", "Danh sách việc chờ làm đã được sắp thứ tự ưu tiên", "Gồm tính năng, bug, cải tiến. PO hoặc PM chịu trách nhiệm giữ backlog gọn và đúng thứ tự.", "", ""],
 ["ps", "PRD", "Product Requirements Document", "/ˌpiː ɑːr ˈdiː/", "Tài liệu yêu cầu sản phẩm", "Vấn đề, mục tiêu, success metric, scope, user story, edge case. PM own, trả lời câu hỏi what và why, không đi sâu vào how.", "", ""],
+["ps", "MRD", "Market Requirements Document", "/ˌɛm ɑːr ˈdiː/", "Tài liệu yêu cầu thị trường", "Nói về nhu cầu thị trường, phân khúc và đối thủ; đứng trước cả BRD và PRD.", "", ""],
 ["ps", "One-pager", "", "/ˌwʌn ˈpeɪdʒɚ/", "Bản tóm tắt một trang về vấn đề và giải pháp đề xuất", "Dùng để xin go/no-go trước khi viết PRD đầy đủ.", "", ""],
 ["ps", "PR-FAQ", "Press Release + Frequently Asked Questions", "/ˌpiː ɑːr ˌɛf eɪ ˈkjuː/", "Cách làm working backwards của Amazon", "Viết thông cáo báo chí và FAQ như thể sản phẩm đã ra mắt, rồi mới quyết định có build hay không.", "", "P R F A Q"],
 ["ps", "MVP", "Minimum Viable Product", "/ˌɛm viː ˈpiː/", "Sản phẩm khả dụng tối thiểu", "Phiên bản nhỏ nhất đủ để kiểm chứng giả thuyết với người dùng thật. Nhỏ nhưng vẫn phải dùng trọn được một luồng.", "", ""],
@@ -307,11 +378,18 @@ window.T=[
 ["ag", "Timebox", "", "/ˈtaɪmbɑːks/", "Giới hạn cứng thời gian cho một việc hoặc cuộc họp", "Hết giờ thì dừng lại và quyết định bước tiếp.", "", ""],
 ["ag", "Blocker", "", "/ˈblɑːkɚ/", "Vướng mắc khiến công việc không thể tiếp tục", "Cần người khác gỡ.", "", ""],
 ["ag", "Dependency", "", "/dɪˈpɛndənsi/", "Phụ thuộc", "Việc này phải chờ việc khác hoặc team khác làm xong.", "", ""],
+["ag", "Pitch", "", "/pɪtʃ/", "Buổi trình bày để giành dự án hoặc vốn đầu tư", "Có agency pitch, investor pitch, elevator pitch, pitch ý tưởng in-house. Khác proposal (văn bản) và brief (đề bài của client); pitch không phí là spec work.", "", ""],
+["ag", "SOW", "Statement of Work", "/ˌɛs oʊ ˈdʌbljuː/", "Văn bản cam kết về phạm vi công việc", "Ghi scope, deliverable, timeline và phí của một đợt làm việc. Khác BRD (nhu cầu nghiệp vụ), thường đi sau RFP và proposal.", "Đọc từng chữ S-O-W, không đọc thành từ ‘sow’.", ""],
+["ag", "BRD", "Business Requirements Document", "/ˌbiː ɑːr ˈdiː/", "Tài liệu yêu cầu nghiệp vụ", "Doanh nghiệp cần gì và vì sao, chưa nói tới giải pháp hay màn hình. BA viết, khách hàng sign-off, đổi phải qua CR; khác PRD của PM, đứng trước SRS.", "", ""],
+["ag", "SRS", "Software Requirements Specification", "/ˌɛs ɑːr ˈɛs/", "Đặc tả yêu cầu phần mềm", "Hệ thống phải làm gì và đạt chất lượng gì (functional và non-functional). Chi tiết hoá BRD, khác tech spec; chuẩn IEEE 830, nay là ISO/IEC/IEEE 29148.", "‘SRS’ còn là spaced repetition system, hệ thống ôn từ ngắt quãng như Anki.", ""],
+["ag", "FRS", "Functional Requirements Specification", "/ˌɛf ɑːr ˈɛs/", "Đặc tả yêu cầu chức năng", "Chỉ phần functional của SRS, không gồm non-functional. Nhiều nơi dùng FRS và SRS thay cho nhau.", "", ""],
+["ag", "Change request (CR)", "", "/ˈtʃeɪndʒ rɪˈkwɛst/", "Yêu cầu thay đổi phạm vi đã chốt", "Báo giá và lịch riêng, tách khỏi revision (sửa cho đúng spec đã chốt). CR không kiểm soát được sẽ thành scope creep.", "", ""],
 ["ag", "Handoff", "", "/ˈhændɑːf/", "Bàn giao thiết kế cho dev", "File, spec, trạng thái, edge case, token. Hiệu quả nhất khi dev được tham gia từ sớm chứ không chỉ nhận ở cuối.", "", ""],
 ["ag", "Design QA", "", "/dɪˈzaɪn ˌkjuː ˈeɪ/", "Designer kiểm tra bản build so với thiết kế", "Kiểm tra layout, trạng thái, nội dung, tương tác trước khi release.", "", "design Q A"],
 ["ag", "UAT", "User Acceptance Testing", "/ˌjuː eɪ ˈtiː/", "Kiểm thử chấp nhận", "Khách hàng hoặc người dùng nghiệp vụ test lần cuối trước khi đồng ý đưa lên production.", "", ""],
 ["ag", "Release", "", "/rɪˈliːs/", "Phát hành một phiên bản tới người dùng", "", "", ""],
 ["ag", "Iteration", "", "/ˌɪtəˈreɪʃən/", "Vòng lặp", "Làm, đo, học, cải tiến. Cũng dùng để gọi một phiên bản sửa đổi của thiết kế.", "", ""],
+["ag", "Revision", "", "/rɪˈvɪʒən/", "Một vòng chỉnh sửa theo brief hoặc spec đã chốt", "Số vòng tính trong hợp đồng (revision round), vượt thì tính thêm. Khác change request (đổi scope), iteration (team tự cải tiến), rework (sửa lỗi của bên làm).", "Nhấn âm thứ hai /rɪˈvɪʒən/; âm /ʒ/ giống trong ‘vision’.", ""],
 ["ag", "Design sprint", "", "/dɪˈzaɪn sprɪnt/", "Quy trình 5 ngày của Google Ventures", "Đi từ vấn đề tới prototype đã test với người dùng thật.", "", ""],
 ["ag", "Sign-off", "", "/ˈsaɪnɑːf/", "Phê duyệt chính thức từ người có thẩm quyền", "Là điều kiện để chuyển sang bước tiếp theo.", "", ""],
 ["ag", "Async", "Asynchronous", "/ˈeɪsɪŋk/", "Làm việc không đồng thời", "Trao đổi qua comment, tài liệu, video thay vì họp trực tiếp. Ngược lại là sync.", "", "ay sink"],
@@ -381,7 +459,7 @@ window.T=[
 ["bz", "Subscription", "", "/səbˈskrɪpʃən/", "Mô hình thuê bao", "Trả phí định kỳ.", "", ""],
 ["bz", "Freemium", "", "/ˈfriːmiəm/", "Bản cơ bản miễn phí", "Trả tiền để mở các tính năng nâng cao.", "", ""],
 ["bz", "White-label", "", "/ˌwaɪt ˈleɪbəl/", "Sản phẩm dựng sẵn để khách gắn thương hiệu riêng", "Gắn logo, màu của khách. Design system cần theming tốt mới làm được điều này.", "", ""],
-["bz", "In-house vs Outsourcing", "", "/ˈɪnhaʊs/ · /ˈaʊtsɔːrsɪŋ/", "Tự làm sản phẩm của mình / làm thuê theo dự án cho khách hàng", "Công ty product làm in-house. Công ty service làm outsource.", "", "in-house versus outsourcing"],
+["bz", "In-house vs Outsourcing", "", "/ˈɪnhaʊs/ · /ˈaʊtsɔːrsɪŋ/", "Tự làm sản phẩm của mình / làm thuê theo dự án cho khách hàng", "Công ty product làm in-house, công ty service làm outsource; thuê agency cho một mảng cũng là outsource. Luồng thường gặp: RFP → proposal → SOW → BRD → SRS → UAT.", "", "in-house versus outsourcing"],
 ["bz", "Omnichannel", "", "/ˈɑːmnɪˌtʃænəl/", "Đa kênh liền mạch", "Cửa hàng, web, app, sàn TMĐT dùng chung tồn kho, khách hàng và khuyến mãi. Khác multichannel, nơi các kênh chạy rời nhau.", "", ""],
 ["bz", "GMV", "Gross Merchandise Value", "/ˌdʒiː ɛm ˈviː/", "Tổng giá trị hàng hoá giao dịch qua nền tảng trong một kỳ", "Chưa trừ huỷ, hoàn và chiết khấu.", "", ""],
 ["bz", "AOV", "Average Order Value", "/ˌeɪ oʊ ˈviː/", "Giá trị đơn hàng trung bình = doanh thu ÷ số đơn", "Upsell và combo giúp tăng AOV.", "", ""],
@@ -425,6 +503,8 @@ window.T=[
 ["tm", "Guild", "", "/ɡɪld/", "Cộng đồng tự nguyện xuyên tribe theo một chủ đề chung", "Như guild accessibility hay guild design system.", "Chữ u câm: đọc /ɡɪld/.", ""],
 ["tm", "Embedded designer", "", "/ɪmˈbɛdɪd dɪˈzaɪnɚ/", "Designer ngồi hẳn trong một squad và làm việc hằng ngày với squad đó", "Ngược với mô hình centralized design team nhận việc từ nhiều team.", "", ""],
 ["tm", "Platform team", "", "/ˈplætfɔːrm tiːm/", "Team xây nền tảng dùng chung cho các team khác", "Như design system, thanh toán, hạ tầng, thay vì làm tính năng cho người dùng cuối.", "", ""],
+["tm", "Agency", "", "/ˈeɪdʒənsi/", "Công ty bán chuyên môn sáng tạo và thời gian cho client", "Nhận brief, tính tiền theo dự án hoặc retainer, client chốt cuối. Agency là loại công ty, outsource là hình thức giao việc; consultancy thiên về tư vấn.", "", ""],
+["tm", "Vendor", "", "/ˈvɛndɚ/", "Bên bán trong hợp đồng mua bán, nhìn từ phía bên mua", "Vai trong hợp đồng, không phải loại công ty: agency, công ty outsource, nhà cung cấp phần mềm hay hàng đều là vendor. Trên marketplace là người bán, khách của sàn.", "", ""],
 ["tm", "DesignOps", "Design Operations", "/dɪˈzaɪn ɑːps/", "Vận hành thiết kế", "Công cụ, quy trình, tuyển dụng, quản lý file và thư viện, giúp đội design làm việc hiệu quả khi mở rộng.", "", "design ops"],
 ["tm", "Design critique", "", "/dɪˈzaɪn krɪˈtiːk/", "Buổi góp ý thiết kế (crit) có cấu trúc", "Nhắc lại mục tiêu, góp ý dựa trên mục tiêu và người dùng, không dựa trên sở thích cá nhân.", "Nhấn âm thứ hai /krɪˈtiːk/; khác ‘critic’ /ˈkrɪtɪk/ là nhà phê bình.", ""],
 ["tm", "IC", "Individual Contributor", "/ˌaɪ ˈsiː/", "Người làm chuyên môn trực tiếp, không quản lý người", "Lộ trình IC đi lên Senior → Staff → Principal, song song với lộ trình quản lý.", "", ""],
@@ -491,8 +571,11 @@ window.T=[
 
   var $=function(id){return document.getElementById(id);};
   var tbl=$("tbl"),q=$("q"),grp=$("grp"),notes=$("notes"),empty=$("empty"),status=$("status");
+  var modeBtn=$("mode"),bookEl=$("book"),spread=$("spread"),prevBtn=$("prev"),nextBtn=$("next"),pos=$("pos");
+  var root=document.documentElement;
   var bar=document.querySelector(".bar"),main=document.querySelector("main");
-  var state={nq:"",cat:"",notes:false};
+  var state={nq:"",cat:"",notes:false,book:false};
+  var pages=[],cur=0,wide=window.matchMedia("(min-width:1000px)");
 
   $("s-total").textContent=data.length;
   grp.innerHTML='<option value="">Tất cả nhóm ('+data.length+')</option>'+CATS.map(function(c){
@@ -504,16 +587,20 @@ window.T=[
     '<thead class="vh"><tr><th scope="col">Thuật ngữ</th><th scope="col">Phiên âm</th><th scope="col">Nghĩa và giải thích</th></tr></thead>';
   var SPEAKER='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none"/><path d="M18.5 5.5a9 9 0 0 1 0 13" fill="none"/></svg>';
 
-  function row(d){
-    /* One line per variant; each word is an inline-block so a line breaks at spaces before it breaks inside a word */
-    var ipa=d.p.split(" · ").map(function(v){
+  /* One line per IPA variant; each word is an inline-block so a line breaks at spaces before it breaks inside a word */
+  function ipaHtml(d){
+    return d.p.split(" · ").map(function(v){
       return '<span class="v">'+v.split(" ").map(function(w){return '<span class="w">'+esc(w)+'</span>';}).join(" ")+'</span>';
     }).join("");
+  }
+  function sayBtn(d){
+    return canSpeak?'<button type="button" class="say" data-say="'+esc(spoken(d))+'" aria-label="Nghe phát âm '+esc(d.t)+'" title="Nghe phát âm">'+SPEAKER+'</button>':'';
+  }
+
+  function row(d){
     return '<tr class="r">'+
       '<td class="ct"><span class="t">'+esc(d.t)+'</span>'+(d.f?'<span class="f">'+esc(d.f)+'</span>':'')+'</td>'+
-      '<td class="cp"><div class="pr">'+
-        (canSpeak?'<button type="button" class="say" data-say="'+esc(spoken(d))+'" aria-label="Nghe phát âm '+esc(d.t)+'" title="Nghe phát âm">'+SPEAKER+'</button>':'')+
-        '<span class="ipa">'+ipa+'</span></div></td>'+
+      '<td class="cp"><div class="pr">'+sayBtn(d)+'<span class="ipa">'+ipaHtml(d)+'</span></div></td>'+
       '<td class="cm"><p class="m">'+esc(d.m)+'</p>'+
         (d.e?'<p class="e">'+esc(d.e)+'</p>':'')+
         (d.x?'<p class="n">'+esc(d.x)+'</p>':'')+'</td>'+
@@ -527,19 +614,98 @@ window.T=[
     return true;
   }
 
-  function render(){
-    var html=HEAD,shown=0;
-    CATS.forEach(function(c){
-      var items=data.filter(function(d){return d.c===c[0]&&passes(d);});
-      if(!items.length)return;
-      shown+=items.length;
+  /* The groups that still have terms after filtering, in the order of CATS (i keeps the chapter number stable) */
+  function groups(){
+    return CATS.map(function(c,i){
+      return {c:c,i:i,items:data.filter(function(d){return d.c===c[0]&&passes(d);})};
+    }).filter(function(g){return g.items.length;});
+  }
+
+  function renderTable(gs){
+    var html=HEAD;
+    gs.forEach(function(g){
       html+='<tbody><tr class="g"><th colspan="3" scope="rowgroup"><div class="gh">'+
-        '<span class="gn">'+esc(c[1])+'</span><span class="gv">'+esc(c[2])+'</span>'+
-        '<span class="gc">'+items.length+' thuật ngữ</span></div></th></tr>'+
-        items.map(row).join("")+'</tbody>';
+        '<span class="gn">'+esc(g.c[1])+'</span><span class="gv">'+esc(g.c[2])+'</span>'+
+        '<span class="gc">'+g.items.length+' thuật ngữ</span></div></th></tr>'+
+        g.items.map(row).join("")+'</tbody>';
     });
     tbl.innerHTML=html;
-    tbl.hidden=!shown;
+  }
+
+  /* Book mode. A chapter is one group. Its first page carries the chapter title and holds fewer terms. */
+  /* How many terms fit one page depends on the window height when the book is built; a page is as tall as the space under the bar */
+  function layout(){
+    var avail=window.innerHeight-bar.offsetHeight-84;
+    var unit=window.innerWidth<600?210:wide.matches?130:150;
+    var n=Math.max(3,Math.min(6,Math.floor((avail-70)/unit)));
+    spread.style.setProperty("--pgh",Math.max(480,avail)+"px");
+    return {cap:n,open:n-1};
+  }
+  function buildPages(gs){
+    var out=[],L=layout();
+    gs.forEach(function(g){
+      var rest=g.items.slice(),open=true;
+      g.start=out.length;
+      while(open||rest.length){
+        out.push({k:"ch",g:g,items:rest.splice(0,open?L.open:L.cap),open:open});
+        open=false;
+      }
+    });
+    if(gs.length>1&&!state.nq){
+      out.unshift({k:"toc",gs:gs});
+      gs.forEach(function(g){g.start+=1;});
+    }
+    return out;
+  }
+
+  function entryHtml(d){
+    return '<div class="en"><span class="et">'+esc(d.t)+'</span>'+(d.f?'<span class="f">'+esc(d.f)+'</span>':'')+
+      '<div class="pr">'+sayBtn(d)+'<span class="ipa">'+ipaHtml(d)+'</span></div>'+
+      '<p class="em">'+esc(d.m)+'</p>'+
+      (d.e?'<p class="ee">'+esc(d.e)+'</p>':'')+
+      (d.x?'<p class="n">'+esc(d.x)+'</p>':'')+'</div>';
+  }
+
+  function pageHtml(p,i){
+    var foot='<footer class="pf">'+(i+1)+'</footer>';
+    if(p.k==="toc"){
+      return '<article class="pg" aria-label="Mục lục"><h2 class="tt">Mục lục</h2><ul class="tl">'+
+        p.gs.map(function(g){
+          return '<li><button type="button" class="tj" data-p="'+g.start+'"><span class="tn">'+(g.i+1)+'</span>'+
+            '<span class="tc"><span class="tg">'+esc(g.c[1])+'</span><span class="tv">'+esc(g.c[2])+' · '+g.items.length+' thuật ngữ</span></span>'+
+            '<span class="td"></span><span class="tp">'+(g.start+1)+'</span></button></li>';
+        }).join("")+'</ul>'+foot+'</article>';
+    }
+    var g=p.g;
+    var head=p.open?
+      '<div class="ch"><p class="chn">Chương '+(g.i+1)+'</p><h2>'+esc(g.c[1])+'</h2><p class="chv">'+esc(g.c[2])+' · '+g.items.length+' thuật ngữ</p></div>':
+      '<header class="ph"><span>'+esc(g.c[1])+'</span><span>'+esc(g.c[2])+'</span></header>';
+    return '<article class="pg" aria-label="'+esc(g.c[1])+'">'+head+'<div class="el">'+p.items.map(entryHtml).join("")+'</div>'+foot+'</article>';
+  }
+
+  function view(){return wide.matches?2:1;}
+  function showPages(){
+    var v=view(),total=pages.length;
+    cur=Math.max(0,Math.min(Math.floor(cur/v)*v,Math.floor((total-1)/v)*v));
+    spread.innerHTML=pages.slice(cur,cur+v).map(function(p,j){return pageHtml(p,cur+j);}).join("");
+    var last=Math.min(cur+v,total);
+    pos.textContent='Trang '+(cur+1)+(last>cur+1?'–'+last:'')+' / '+total;
+    prevBtn.disabled=cur<=0;
+    nextBtn.disabled=cur+v>=total;
+  }
+  function go(n){cur+=n*view();showPages();toTop();}
+
+  function render(){
+    var gs=groups(),shown=gs.reduce(function(n,g){return n+g.items.length;},0);
+    if(state.book){
+      tbl.innerHTML="";
+      if(shown){pages=buildPages(gs);showPages();}
+    }else{
+      spread.innerHTML="";
+      renderTable(gs);
+    }
+    tbl.hidden=state.book||!shown;
+    bookEl.hidden=!state.book||!shown;
     empty.hidden=!!shown;
     if(!shown){
       var qq=q.value.trim();
@@ -548,7 +714,7 @@ window.T=[
     status.textContent='Đang hiện '+shown+' trên '+data.length+' thuật ngữ';
   }
 
-  /* After a filter change, bring the top of the table back under the bar if the reader had scrolled past it */
+  /* After a filter change or a page flip, bring the top of the content back under the bar if the reader had scrolled past it */
   function toTop(){
     var y=main.getBoundingClientRect().top+window.scrollY-bar.offsetHeight;
     if(window.scrollY>y)window.scrollTo(0,y);
@@ -557,6 +723,7 @@ window.T=[
     state.nq=norm(q.value.trim());
     state.cat=grp.value;
     state.notes=notes.checked;
+    cur=0;
     render();
     toTop();
   }
@@ -564,10 +731,26 @@ window.T=[
   q.addEventListener("input",update);
   grp.addEventListener("change",update);
   notes.addEventListener("change",update);
+  modeBtn.addEventListener("click",function(){
+    state.book=!state.book;
+    modeBtn.setAttribute("aria-pressed",String(state.book));
+    root.classList.toggle("book",state.book);
+    update();
+  });
   tbl.addEventListener("click",function(e){
     var s=e.target.closest(".say");
     if(s)speak(s.dataset.say);
   });
+  spread.addEventListener("click",function(e){
+    var s=e.target.closest(".say");
+    if(s){speak(s.dataset.say);return;}
+    var j=e.target.closest(".tj");
+    if(j){cur=+j.dataset.p;showPages();toTop();}
+  });
+  prevBtn.addEventListener("click",function(){go(-1);});
+  nextBtn.addEventListener("click",function(){go(1);});
+  function onWide(){if(state.book&&pages.length&&!bookEl.hidden)showPages();}
+  if(wide.addEventListener)wide.addEventListener("change",onWide);else if(wide.addListener)wide.addListener(onWide);
   empty.addEventListener("click",function(e){
     if(!e.target.closest("#reset"))return;
     q.value="";grp.value="";notes.checked=false;
@@ -576,7 +759,12 @@ window.T=[
   });
   document.addEventListener("keydown",function(e){
     var el=e.target;
-    if(e.key==="/"&&!(el instanceof HTMLInputElement)&&!(el instanceof HTMLSelectElement)){e.preventDefault();q.focus();}
+    var typing=el instanceof HTMLInputElement||el instanceof HTMLSelectElement||el instanceof HTMLTextAreaElement;
+    if(e.key==="/"&&!typing){e.preventDefault();q.focus();return;}
+    if(state.book&&!typing&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&(e.key==="ArrowRight"||e.key==="ArrowLeft")){
+      e.preventDefault();
+      go(e.key==="ArrowRight"?1:-1);
+    }
   });
   update();
 })();
