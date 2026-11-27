@@ -167,6 +167,18 @@ col.c2{width:var(--c2)}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 <style>
+/* Header band: everything above the line under the column labels sits on its own tone, so it separates from the table (standalone page only).
+   Light: a darker neutral with white fields. Dark: a raised neutral with fields at page tone. Book mode: a darker paper. */
+:root{--head:#E9E6DC}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--head:#34342F}}
+:root[data-theme="dark"]{--head:#34342F}
+:root.book,:root.book:not([data-theme="light"]),:root.book[data-theme="dark"]{--head:var(--line)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]):not(.book) .bar{--field:var(--bg)}}
+:root[data-theme="dark"]:not(.book) .bar{--field:var(--bg)}
+.top,.bar{--text-3:var(--text-2)}
+.top,.bar{background:var(--head)}
+.bar{border-bottom-color:var(--line)}
+body::before{background:var(--head)}
 /* "Powered by An Ha" lockup (standalone page only): one block right of title + subtitle, centred on both lines, right edge on the table edge */
 .tophead{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:center}
 .tophead h1{grid-area:1/1}
